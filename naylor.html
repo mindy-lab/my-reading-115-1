@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導讀｜Naylor et al. (2021) 學生作為顧客或積極行動者</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet">
+<style>
+/* 溫暖圓潤的導讀講義：奶油紙底、珊瑚橘重點、三隻原創小動物 */
+:root{
+  --bg:#FFF6EA;--ink:#4A3A32;--title:#7A4A32;--coral:#E8775A;--coral-d:#C65B3F;--honey:#FFD36B;--pink:#FF8FA3;--mint:#9FDCC3;
+  --card:#FFFDF8;--line:#F3D9C4;--muted:#8C7366;
+  --honey-l:#FFF3CF;--pink-l:#FFE6EB;--mint-l:#E6F6EF;--coral-l:#FDE4DA;
+  --navy:#7A4A32;--gb:#5DB592;--rb:#E8775A;--rule:#F3D9C4;
+  --zh:#FFF3CF;--zhline:#FFD36B;
+  --round:'Huninn','jf-openhuninn','PingFang TC','Microsoft JhengHei','Noto Sans TC',sans-serif;
+  --ui:var(--round);--serif:var(--round);--zhs:var(--round);
+  --shadow:0 6px 18px rgba(122,74,50,.10),0 2px 4px rgba(122,74,50,.06);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;color:var(--ink);font-family:var(--round);-webkit-font-smoothing:antialiased;overflow-x:clip;
+  background-color:var(--bg);background-image:radial-gradient(rgba(232,119,90,.20) 1.6px,transparent 1.9px);background-size:22px 22px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+.blobs{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.blobs i{position:absolute;border-radius:50%;filter:blur(8px)}
+.blobs .b1{width:420px;height:420px;left:-140px;top:-140px;background:rgba(255,211,107,.38)}
+.blobs .b2{width:380px;height:380px;right:-130px;top:-90px;background:rgba(255,143,163,.26)}
+.blobs .b3{width:460px;height:460px;left:-160px;bottom:-180px;background:rgba(159,220,195,.34)}
+.blobs .b4{width:300px;height:300px;right:-100px;bottom:-120px;background:rgba(255,211,107,.28)}
+header.top,nav.sn,main,footer{position:relative;z-index:1}
+
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes twinkle{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-6px) scale(1.12)}}
+.bob{animation:bob 4s ease-in-out infinite}
+.d1{animation-delay:-1.3s}.d2{animation-delay:-2.6s}.d3{animation-delay:-.7s}
+.tw{animation:twinkle 4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+
+/* ---------- 頁首 ---------- */
+header.top{padding:34px max(5vw,18px) 18px}
+.top .in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;align-items:center}
+.kick{display:inline-block;background:var(--card);border:2px solid var(--line);color:var(--title);font-size:14px;border-radius:999px;padding:5px 16px;margin-bottom:16px;box-shadow:var(--shadow)}
+.top h1 .ph{display:inline-block}
+.top h1{font-weight:700;color:var(--title);font-size:clamp(28px,3.6vw,42px);line-height:1.3;margin:0 0 14px;text-wrap:balance;
+  text-shadow:3px 3px 0 var(--honey),5px 5px 0 rgba(232,119,90,.35)}
+.en-t{font-size:14.5px;color:var(--muted);margin:0 0 18px;line-height:1.7;background:rgba(255,253,248,.85);border-radius:16px;padding:10px 14px;border:1px dashed var(--line)}
+.meta{display:flex;flex-wrap:wrap;gap:10px}
+.meta span{background:var(--card);border-radius:999px;padding:6px 14px;font-size:14px;box-shadow:var(--shadow);border:1px solid var(--line)}
+.meta b{color:var(--coral);font-weight:700;margin-right:6px}
+.crew{position:relative;height:320px}
+.crew svg{position:absolute;overflow:visible}
+.crew .otter{width:180px;left:50%;top:70px;margin-left:-90px}
+.crew .hog{width:170px;left:-10px;bottom:0}
+.crew .peng{width:140px;right:0;bottom:0}
+.crew .deco{width:100%;height:100%;left:0;top:0}
+
+/* ---------- 章節導覽 ---------- */
+nav.sn{position:sticky;top:0;z-index:40;background:rgba(255,246,234,.92);backdrop-filter:blur(8px)}
+.sn .in{max-width:1180px;margin:0 auto;padding:10px max(5vw,10px);display:flex;gap:10px;overflow-x:auto;scrollbar-width:none}
+.sn .in::-webkit-scrollbar{display:none}
+.sn a{flex:none;padding:8px 18px;font-size:14.5px;color:var(--title);text-decoration:none;border-radius:999px;background:var(--card);border:2px solid var(--line);white-space:nowrap;transition:transform .15s,box-shadow .15s}
+.sn a:hover{border-color:var(--coral)}
+.sn a.on{background:var(--coral);border-color:var(--coral);color:#fff;font-weight:700;box-shadow:0 4px 0 var(--coral-d)}
+.sn a.on:active,.sn a:active{transform:translateY(3px);box-shadow:0 1px 0 var(--coral-d)}
+
+/* ---------- 主體 ---------- */
+main{max-width:1180px;margin:0 auto;padding:10px max(5vw,16px) 60px}
+section.s{margin-top:50px}
+.s>h2{font-size:clamp(23px,2.7vw,30px);color:var(--title);margin:0 0 10px;padding-bottom:4px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;
+  text-shadow:2px 2px 0 var(--honey),4px 4px 0 rgba(232,119,90,.28)}
+.s>h2 .no,.q .n{position:relative;flex:none;width:48px;height:48px;border-radius:50%;background:var(--coral);color:#fff;font-size:20px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;
+  border:3px solid #fff;box-shadow:0 0 0 4px var(--honey),0 6px 12px rgba(232,119,90,.3);text-shadow:none;padding:0}
+.s>h2 .no::after,.q .n::after{content:"";position:absolute;right:-9px;top:-9px;width:18px;height:18px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23FF8FA3' d='M12 21s-8-5.2-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 5.8-8 11-8 11z'/%3E%3C/svg%3E") center/contain no-repeat}
+h3{font-size:20px;color:var(--title);margin:34px 0 12px;display:inline-block;background:linear-gradient(transparent 62%,rgba(255,211,107,.6) 62%);padding:0 4px}
+h4{color:var(--title)}
+p,li{font-size:16px;line-height:1.95}
+p{margin:0 0 12px}
+.lead{font-size:17px}
+.cite{font-size:13px;color:var(--muted)}
+mark{color:inherit;padding:0 .14em;border-radius:6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+mark.t{background:var(--honey-l);box-shadow:inset 0 -3px 0 var(--honey)}
+mark.c{background:var(--pink-l);box-shadow:inset 0 -3px 0 var(--pink)}
+mark.e{background:var(--mint-l);box-shadow:inset 0 -3px 0 var(--mint)}
+mark.g{background:var(--coral-l);box-shadow:inset 0 -3px 0 #F4A98F}
+
+.card,.mini,.ana,.q,.col,.fl{background:var(--card);border-radius:24px;box-shadow:var(--shadow);border:1px solid var(--line);transition:transform .25s ease,box-shadow .25s ease}
+.card:hover,.mini:hover,.ana:hover,.q:hover,.col:hover{transform:translateY(-4px) rotate(-.4deg);box-shadow:0 12px 26px rgba(122,74,50,.14)}
+.card{padding:22px 26px;margin:16px 0;border-left:10px solid var(--honey)}
+.card:nth-of-type(3n+2){border-left-color:var(--pink)}.card:nth-of-type(3n){border-left-color:var(--mint)}
+.card.supp{background:var(--mint-l);border:2px dashed #7CCBAA;border-left:2px dashed #7CCBAA;box-shadow:none}
+.card.supp:hover{transform:none;box-shadow:none}
+
+.thesis,.note{position:relative;background:var(--honey-l);border-radius:24px;padding:22px 26px 22px 70px;margin:18px 0 10px;border:2px solid #FBE3A0}
+.thesis::before,.note::before{content:"";position:absolute;left:22px;top:24px;width:32px;height:32px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23E8775A' d='M12 21s-8-5.2-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 5.8-8 11-8 11z'/%3E%3C/svg%3E") center/contain no-repeat}
+.thesis .lab{display:inline-block;font-size:13px;color:#fff;background:var(--coral);border-radius:999px;padding:2px 12px;margin-bottom:10px}
+.thesis p{color:var(--ink);font-size:18px;margin:0;line-height:1.9}
+.thesis p.en2{font-size:14.5px;color:var(--muted);margin-top:10px}
+.note{font-size:15px;line-height:1.85;padding:18px 22px 18px 64px}
+.note::before{left:20px;top:20px;width:28px;height:28px}
+
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.mini{padding:20px 22px;border-top:10px solid var(--honey)}
+.grid2>.mini:nth-child(3n+2),.grid3>.mini:nth-child(3n+2),.takeaway>.mini:nth-child(3n+2){border-top-color:var(--pink)}
+.grid2>.mini:nth-child(3n),.grid3>.mini:nth-child(3n),.takeaway>.mini:nth-child(3n){border-top-color:var(--mint)}
+.mini h4{margin:0 0 8px;font-size:17px}
+.mini p,.mini li{font-size:15px;line-height:1.85}
+.mini ul{margin:0;padding-left:20px}
+.mini li::marker{color:var(--coral)}
+
+/* 論證脈絡 */
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;margin:18px 0}
+.fl{padding:16px 16px 14px;position:relative;border-top:8px solid var(--honey)}
+.fl:nth-child(3n+2){border-top-color:var(--pink)}.fl:nth-child(3n){border-top-color:var(--mint)}
+.fl .tg{display:inline-block;font-size:13px;color:#fff;background:var(--coral);border-radius:999px;padding:1px 12px;margin-bottom:8px}
+.fl p{font-size:14.5px;line-height:1.8;margin:0}
+.fl .ar{position:absolute;right:-17px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:50%;background:var(--honey);color:var(--title);font-size:12px;line-height:22px;text-align:center;z-index:2;border:2px solid #fff}
+
+/* 表格 */
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:14.5px;line-height:1.7;background:var(--card);border-radius:20px;overflow:hidden;border:2px solid var(--line);box-shadow:var(--shadow)}
+th,td{padding:11px 13px;vertical-align:top;text-align:left;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
+tr>*:last-child{border-right:none}
+tbody tr:last-child>*{border-bottom:none}
+thead th{background:var(--coral-l);color:var(--title);font-weight:700}
+thead th small{color:var(--muted)!important}
+tbody th{background:#FFF4E6;font-weight:700;color:var(--title);width:15%}
+caption{caption-side:top;text-align:left;font-size:15.5px;padding:0 0 10px 4px;color:var(--title);font-weight:700}
+td small{display:block;color:var(--muted);font-size:13px;margin-top:4px}
+.st{display:table;font-size:12.5px;font-weight:700;border-radius:999px;padding:1px 11px;margin-bottom:6px}
+.st.ok{background:var(--mint-l);color:#2F7D5E}.st.pt{background:var(--honey-l);color:#8A6200}.st.no{background:var(--pink-l);color:#B23A55}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13.5px;margin:10px 0 0;color:var(--muted)}
+.legend .st{display:inline-block}
+
+/* 時間軸 */
+.timeline{border-left:3px dashed var(--coral);margin:16px 0 16px 10px;padding-left:26px}
+.tl{position:relative;margin-bottom:18px;background:var(--card);border-radius:20px;padding:12px 16px;border:1px solid var(--line)}
+.tl::before{content:"";position:absolute;left:-37px;top:16px;width:16px;height:16px;border-radius:50%;background:var(--honey);border:3px solid var(--coral)}
+.tl .d{display:inline-block;font-size:13.5px;font-weight:700;color:#fff;background:var(--coral);border-radius:999px;padding:1px 12px}
+.tl p{margin:6px 0 0;font-size:15px}
+
+.ana{padding:18px 22px;margin:16px 0;border-left:10px solid var(--honey)}
+.ana:nth-of-type(3n+2){border-left-color:var(--pink)}.ana:nth-of-type(3n){border-left-color:var(--mint)}
+.ana h4{margin:0 0 6px;font-size:17.5px}
+.ana .lnk{font-size:12.5px;color:#2F7D5E;background:var(--mint-l);border-radius:999px;padding:1px 10px;margin-right:6px}
+.ana p{margin:6px 0 0;font-size:15.5px}
+
+.refl{background:var(--pink-l);border-radius:24px;padding:24px 30px;border:2px solid #FFD0DA}
+.refl p{font-size:16.5px;line-height:2.05;text-indent:2em}
+.q{display:grid;grid-template-columns:60px minmax(0,1fr);gap:14px;padding:20px 22px;margin:14px 0}
+.q p{margin:0 0 6px}.q .hint{font-size:14px;color:var(--muted);line-height:1.75;background:var(--mint-l);border:1.5px dashed #7CCBAA;border-radius:14px;padding:8px 12px}
+.refs p{font-size:14.5px;line-height:1.8;padding-left:2em;text-indent:-2em;margin:0 0 9px;word-break:break-word}
+
+/* 澳台對照 */
+.cmp-legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13.5px;color:var(--muted);margin:6px 0 12px}
+.lv{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:0 9px;margin-right:6px;vertical-align:1px;white-space:nowrap}
+.lv.sys{background:var(--mint-l);color:#2F7D5E;border:1px solid var(--mint)}.lv.ins{background:var(--pink-l);color:#B23A55;border:1px solid var(--pink)}
+.rl{display:inline-block;font-size:12px;border-radius:999px;padding:0 9px;margin-left:4px;white-space:nowrap;border:1px solid}
+.rl.ev{color:#8A6200;border-color:var(--honey);background:var(--honey-l)}.rl.pa{color:#2F7D5E;border-color:var(--mint);background:var(--mint-l)}.rl.pt{color:#B23A55;border-color:var(--pink);background:var(--pink-l)}
+.tlx{display:grid;grid-template-columns:110px repeat(4,minmax(0,1fr));border:2px solid var(--line);border-radius:22px;overflow:hidden;background:var(--card);margin:6px 0 4px;box-shadow:var(--shadow)}
+.tlx>div{padding:12px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.75}
+.tlx>div:nth-child(5n){border-right:none}
+.tlx .hd{background:var(--coral-l);font-weight:700;color:var(--title);font-size:13.5px}
+.tlx .rh{background:var(--coral);color:#fff;font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center;text-align:center}
+.tlx .rh.tw{background:#F2A28B}
+.tlx .ev2{margin-bottom:8px}.tlx .ev2:last-child{margin-bottom:0}
+.tlx .yr{font-weight:700;color:var(--coral);margin-right:4px}
+.struct{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:8px 0}
+.col{padding:18px 20px}
+.col h4{margin:0 0 12px;font-size:18px;text-align:center}
+.tier{border:1px solid var(--line);border-radius:16px;padding:10px 13px;margin-bottom:6px;font-size:13.5px;line-height:1.75;background:#fff}
+.tier .tt{font-weight:700;color:var(--title);display:block;margin-bottom:2px}
+.tier.sys{border-left:6px solid var(--mint)}.tier.ins{border-left:6px solid var(--pink)}
+.tier .stu{display:block;margin-top:4px;color:var(--muted);font-size:12.5px}
+.down{text-align:center;color:var(--coral);font-size:13px;margin:2px 0 6px}
+.takeaway{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:14px 0}
+.takeaway .mini p{font-size:14.5px}
+
+footer{text-align:center;font-size:13.5px;color:var(--muted);padding:20px 0 50px}
+footer .pal{display:block;width:90px;margin:0 auto 6px}
+
+@media (max-width:900px){
+  .top .in{grid-template-columns:1fr}
+  .crew{display:none}
+  .grid2,.grid3,.struct,.takeaway{grid-template-columns:1fr}
+  .flow{grid-template-columns:1fr;gap:20px}
+  .fl .ar{right:auto;left:50%;top:auto;bottom:-19px;transform:translateX(-50%) rotate(90deg)}
+  .tlx{grid-template-columns:1fr}
+  .tlx>div{border-right:none}
+  .tlx .hd{display:none}
+  .tlx .cell::before{content:attr(data-era);display:block;font-weight:700;color:var(--muted);font-size:12.5px;margin-bottom:4px}
+  .blobs .b1,.blobs .b2,.blobs .b3,.blobs .b4{width:240px;height:240px}
+}
+@media (max-width:600px){
+  p,li{font-size:15.5px}
+  table{font-size:13.5px}
+  .q{grid-template-columns:1fr}
+  .thesis{padding:58px 20px 20px}.thesis::before{top:18px;left:20px}
+  .note{padding:52px 18px 16px}.note::before{top:16px}
+  footer .pal{display:none}
+}
+@media print{nav.sn,.blobs,.crew{display:none}body{background:#fff}}
+
+/* 最終講者版補充元件 */
+.part{margin-top:64px}
+.part-title{display:flex;align-items:center;gap:14px;margin:0 0 6px;font-size:clamp(26px,3vw,34px);color:var(--title);text-shadow:3px 3px 0 var(--honey),5px 5px 0 rgba(232,119,90,.3)}
+.part-title .pt-no{flex:none;background:var(--coral);color:#fff;text-shadow:none;font-size:15px;border-radius:999px;padding:4px 16px;box-shadow:0 4px 0 var(--coral-d)}
+.part-sub{color:var(--muted);font-size:15px;margin:0 0 8px}
+.key{display:flex;gap:10px;align-items:flex-start;background:#fff;border:2px solid var(--line);border-radius:18px;padding:10px 16px;margin:10px 0 18px;font-size:15px;line-height:1.8}
+.key b.kl{flex:none;background:var(--pink-l);color:#B23A55;border-radius:999px;padding:0 10px;font-size:13px;margin-top:3px}
+.spectrum{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 6px}
+.spectrum span{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:3px 12px;font-size:14px}
+.spectrum span.now{background:var(--coral);border-color:var(--coral);color:#fff;font-weight:700}
+.spectrum i{font-style:normal;color:var(--coral)}
+.lens{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:14px 0}
+.lens .mini h4{display:flex;align-items:center;gap:8px}
+.cmp th.au{background:#FDE4DA}.cmp th.twn{background:#E6F6EF}
+.cmp td.au{background:#FFFBF7}.cmp td.twn{background:#FBFFFD}
+.cmp tbody th{width:13%}
+.cmp td.same{background:var(--honey-l);font-size:13.5px}
+.rowgroup th[colspan]{background:var(--honey-l);text-align:left;font-size:14px}
+details.more{background:var(--card);border:2px dashed var(--line);border-radius:20px;padding:12px 18px;margin:16px 0}
+details.more summary{cursor:pointer;font-weight:700;color:var(--coral);list-style:none}
+details.more summary::before{content:"＋ ";}
+details.more[open] summary::before{content:"－ ";}
+details.more[open] summary{margin-bottom:10px}
+.qa-map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:14px 0}
+.qa-map .mini ul{padding-left:18px}
+.qa-map .who{display:block;margin-top:8px;font-size:13px;color:var(--muted)}
+.ladder{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0 4px;align-items:end}
+.ladder div{border-radius:18px 18px 8px 8px;padding:10px 12px;color:var(--title);font-size:14px;line-height:1.6;text-align:center}
+.ladder div b{display:block;font-size:16px}
+.ladder .l1{background:var(--honey-l);min-height:70px}.ladder .l2{background:#FFE9B0;min-height:96px}
+.ladder .l3{background:#FFD3C4;min-height:122px}.ladder .l4{background:#F7A98F;min-height:148px;color:#5A2E1E}
+.cell-ok{background:var(--mint-l)!important}.cell-pt{background:var(--honey-l)!important}.cell-no{background:var(--pink-l)!important}
+@media (max-width:900px){.lens,.qa-map{grid-template-columns:1fr}.ladder{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ===== 分頁版面（適用 4:3 投影） ===== */
+html{scroll-snap-type:y proximity}
+header.top{min-height:calc(100vh - 62px);display:flex;align-items:center;scroll-snap-align:start}
+.page{position:relative;scroll-snap-align:start;scroll-margin-top:8px;min-height:calc(100vh - 86px);margin:22px 0 34px;padding:30px 34px 64px;
+  background:rgba(255,253,248,.82);border:2px solid var(--line);border-radius:32px;box-shadow:0 10px 30px rgba(122,74,50,.10);backdrop-filter:blur(2px)}
+section.s.page{margin-top:22px}
+.page>h2:first-child{margin-top:0}
+.page h2.ct small{font-size:.6em;color:var(--muted);text-shadow:none;margin-left:6px}
+.page h2.ct .no{background:#F2A28B}
+.page.cont{border-style:dashed}
+.pg-foot{position:absolute;left:34px;right:34px;bottom:16px;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted)}
+.pg-foot .pg-n{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:2px 12px}
+.pg-foot .pg-next{color:var(--coral);font-weight:700;animation:nudge 2.4s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+.page+.page{margin-top:34px}
+.page::before{content:"";position:absolute;left:50%;top:-30px;width:120px;height:6px;margin-left:-60px;border-radius:6px;background:repeating-linear-gradient(90deg,var(--coral) 0 10px,transparent 10px 18px);opacity:.35}
+.page:first-of-type::before{display:none}
+.cover{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;background:linear-gradient(135deg,rgba(255,243,207,.95),rgba(255,230,235,.9));border-style:solid}
+.cover-no{width:96px;height:96px;border-radius:50%;background:var(--coral);color:#fff;font-size:44px;font-weight:700;display:flex;align-items:center;justify-content:center;border:5px solid #fff;box-shadow:0 0 0 6px var(--honey),0 10px 20px rgba(232,119,90,.3);margin-bottom:22px}
+.cover-title{font-size:clamp(30px,4vw,44px);color:var(--title);margin:0 0 22px;line-height:1.3;text-shadow:3px 3px 0 var(--honey),5px 5px 0 rgba(232,119,90,.3)}
+.agenda{margin:0;padding:0;list-style:none;display:grid;gap:10px;width:100%;max-width:760px}
+.agenda li{background:#fff;border:2px solid var(--line);border-radius:18px;padding:10px 18px;font-size:17px;color:var(--title)}
+.pager{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;flex-direction:column;align-items:center;gap:8px}
+.pager button{width:48px;height:48px;border-radius:50%;border:none;background:var(--coral);color:#fff;font-size:20px;cursor:pointer;box-shadow:0 4px 0 var(--coral-d);font-family:inherit}
+.pager button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--coral-d)}
+.pager button:focus-visible{outline:3px solid var(--honey);outline-offset:2px}
+.pager .ind{background:#fff;border:2px solid var(--line);border-radius:999px;padding:2px 10px;font-size:13px;color:var(--title);font-weight:700}
+.refs.page{scroll-snap-align:start}
+@media (max-width:900px){
+  html{scroll-snap-type:none}
+  .page{min-height:0;padding:22px 18px 56px;border-radius:24px}
+  header.top{min-height:0}
+  .pg-foot{left:18px;right:18px}
+  .pager{right:10px;bottom:10px}.pager button{width:42px;height:42px}
+}
+@media print{.pager,.pg-foot{display:none}.page{min-height:0;break-after:page}}
+
+.page.cover>h2.cover-title{font-size:clamp(30px,4vw,42px);margin:0 0 22px}
+/* 緊湊排版：讓每頁盡量容納在 4:3 螢幕內 */
+@media (min-width:901px){
+  .page{padding:24px 30px 54px}
+  .page p,.page li{font-size:15px;line-height:1.75}
+  .page .s>h2,.page>h2{font-size:25px;margin-bottom:8px}
+  .page h3{font-size:18px;margin:16px 0 8px}
+  .page table{font-size:13.5px;line-height:1.6}
+  .page th,.page td{padding:7px 10px}
+  .page caption{font-size:14.5px;padding-bottom:6px}
+  .page .mini{padding:14px 16px;border-top-width:8px}
+  .page .mini h4{font-size:16px;margin-bottom:4px}
+  .page .mini p,.page .mini li{font-size:14.5px;line-height:1.7}
+  .page .card{padding:16px 20px;margin:10px 0}
+  .page .key{margin:10px 0 0;padding:8px 14px;font-size:14px}
+  .page .grid2,.page .grid3{gap:14px}
+  .page .tl{padding:8px 14px;margin-bottom:10px}
+  .page .tl p{font-size:14.5px;margin-top:4px}
+  .page .ana{padding:14px 18px;margin:10px 0}
+  .page .ana p{font-size:14.5px}
+  .page .fl p{font-size:14px;line-height:1.7}
+  .page .flow{margin:12px 0}
+  .page .note,.page .thesis{margin:10px 0}
+  .page .thesis p{font-size:16.5px;line-height:1.8}
+  .page .ladder div{min-height:0!important;padding:8px 10px}
+  .page .ladder{margin:8px 0 4px}
+  .page .spectrum{margin:8px 0 4px}
+}
+
+/* 澳台對照：臺灣欄以粗框線標示（靜態，不浮動） */
+table.cmp{border-collapse:separate;border-spacing:0}
+table.cmp th.twn,table.cmp td.twn{border-left:4px solid var(--coral)!important;border-right:4px solid var(--coral)!important;background:#FBFFFD}
+table.cmp thead th.twn{border-top:4px solid var(--coral)!important;background:var(--coral);color:#fff;font-size:15.5px}
+table.cmp tbody tr:last-child td.twn{border-bottom:4px solid var(--coral)!important}
+table.cmp td.twn b{color:var(--coral-d)}
+.page table.cmp td.twn{font-size:14px}
+
+/* 心智圖 */
+.mm{display:grid;grid-template-columns:minmax(0,1fr) 190px minmax(0,1fr);grid-template-rows:repeat(3,auto);gap:16px 34px;margin-top:10px;align-items:center}
+.mm-root{grid-column:2;grid-row:1 / span 3;align-self:center;justify-self:center;width:180px;height:180px;border-radius:50%;background:var(--coral);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:5px solid #fff;box-shadow:0 0 0 6px var(--honey),0 10px 22px rgba(232,119,90,.3);position:relative;z-index:2}
+.mm-root span{font-size:21px;font-weight:700;line-height:1.3}
+.mm-root small{font-size:12.5px;margin-top:6px;opacity:.95;line-height:1.5}
+.mm-b{position:relative;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:10px 14px;border-top:7px solid var(--honey)}
+.mm-b:nth-of-type(3n+2){border-top-color:var(--pink)}.mm-b:nth-of-type(3n){border-top-color:var(--mint)}
+.mm-b h4{margin:0 0 4px;font-size:15.5px;color:var(--coral-d)}
+.page .mm-b p{margin:0 0 4px;font-size:13.5px;line-height:1.6}
+.mm-b p:last-child{margin-bottom:0}
+.mm-b.l{grid-column:1}.mm-b.r{grid-column:3}
+.mm{position:relative}.mm>svg.mm-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:visible}
+.mm-b{z-index:1}
+@media (max-width:900px){
+  .mm{grid-template-columns:1fr}
+  .mm-root{grid-column:1;grid-row:auto;width:150px;height:150px}
+  .mm-b.l,.mm-b.r{grid-column:1}
+  .mm-b.l::after,.mm-b.r::after{display:none}
+}
+
+/* ===== 投影模式 ===== */
+.pager .projbtn{width:auto;height:auto;border-radius:999px;padding:6px 12px;font-size:13px;background:#fff;color:var(--coral-d);border:2px solid var(--coral);box-shadow:0 3px 0 var(--line)}
+body.proj .pager .projbtn{background:var(--coral-d);color:#fff;border-color:var(--coral-d)}
+body.proj{background:#FFF9F1;background-image:none;color:#33261F}
+body.proj .blobs{display:none}
+body.proj nav.sn{display:none}
+body.proj{--muted:#6E5548;--title:#6A3A22;--line:#E6C2A6}
+html.projroot{scroll-padding-top:0}
+body.proj .page{background:#fff;border-color:#E6C2A6;box-shadow:none;backdrop-filter:none;scroll-margin-top:6px;min-height:calc(100vh - 20px);margin:10px 0 18px;padding:22px 28px 52px}
+body.proj .page::before{display:none}
+body.proj .page.cont{border-style:solid;border-color:#E6C2A6}
+body.proj .s>h2,body.proj .page>h2{font-size:29px;text-shadow:2px 2px 0 var(--honey)}
+body.proj .page p,body.proj .page li{font-size:17px;line-height:1.7}
+body.proj .page .mini p,body.proj .page .mini li{font-size:16px;line-height:1.65}
+body.proj .page .mini h4,body.proj .page .ana h4{font-size:18px}
+body.proj .page table{font-size:15.5px;line-height:1.55;box-shadow:none;border-color:#E6C2A6}
+body.proj .page th,body.proj .page td{border-color:#EBCDB6}
+body.proj thead th{background:#F5BFA6;color:#4A2414}
+body.proj tbody th{background:#FBDDC4;color:#5A2E1A}
+body.proj .cmp td.au{background:#FFF0E4}
+body.proj .cmp td.twn{background:#E3F4EB}
+body.proj .page table.cmp td{font-size:15.5px}
+body.proj .cmp td.same{background:#FFE7A3}
+body.proj .cell-ok{background:#CDEEDD!important}body.proj .cell-pt{background:#FFE7A3!important}body.proj .cell-no{background:#FFD3DC!important}
+body.proj .card,body.proj .mini,body.proj .ana,body.proj .q,body.proj .fl,body.proj .tl{box-shadow:none;border-color:#E6C2A6}
+body.proj .card:hover,body.proj .mini:hover,body.proj .ana:hover,body.proj .q:hover{transform:none;box-shadow:none}
+body.proj .card.supp{background:#DDF2E8;border-color:#5FB894}
+body.proj .thesis,body.proj .note{background:#FFEDB8;border-color:#F2C94C}
+body.proj .key{border-color:#E6C2A6;font-size:15.5px}
+body.proj .page .tl p,body.proj .page .ana p{font-size:16px}
+body.proj .page .fl p{font-size:15.5px;line-height:1.6}
+body.proj #p1-3 .card p{font-size:16px;line-height:1.65}
+body.proj .page .mm-b p{font-size:15px}
+body.proj .page .cite,body.proj .cite{font-size:14px}
+body.proj .pg-foot{font-size:14px}
+body.proj .agenda li{font-size:19px}
+
+/* 總結頁：臺灣欄粗框線 */
+.page .struct{gap:18px;margin:6px 0}
+.page .col{padding:12px 16px;box-shadow:none}
+.page .col:hover{transform:none;box-shadow:none}
+.page .col h4{margin:0 0 8px;font-size:17px}
+.page .tier{padding:7px 11px;margin-bottom:4px;font-size:13.5px;line-height:1.55}
+.page .tier .stu{font-size:12.5px;margin-top:2px}
+.page .down{margin:1px 0 3px;font-size:12.5px}
+.col.col-tw{border:4px solid var(--coral)}
+.col.col-tw h4{background:var(--coral);color:#fff;border-radius:999px;padding:1px 0}
+#p3-3 .note{padding:12px 18px 12px 56px;font-size:14.5px}#p3-3 .note::before{top:14px;left:18px;width:24px;height:24px}
+body.proj #p3-3 .note{font-size:15.5px}
+body.proj .page .tier{font-size:15px}
+body.proj .page .tier .stu{font-size:14px}
+body.proj .page .down{font-size:14px}
+body.proj .page .col h4{font-size:19px}
+#p1-2 th,#p1-2 td{padding-top:6px;padding-bottom:6px}
+
+/* 各國做法對照 */
+.nations{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:6px}
+.nat{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:14px 16px}
+.nat-tw{border:4px solid var(--coral)}
+.nat-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.nat .flag{font-weight:700;font-size:16px;color:var(--title)}
+.nat-tw .flag{background:var(--coral);color:#fff;border-radius:999px;padding:1px 12px}
+.nat h4{margin:0 0 6px;font-size:16.5px;color:var(--coral-d)}
+.nat ul{margin:0;padding-left:18px}
+.page .nat li{font-size:14.5px;line-height:1.7}
+.nat li::marker{color:var(--coral)}
+.nat-arrow{display:flex;align-items:center;gap:10px;margin:12px 4px 0;font-size:13px;color:var(--muted)}
+.nat-arrow i{flex:1;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--honey),var(--coral))}
+.foot-supp{margin-top:14px!important}
+.page .foot-supp p{font-size:14px;line-height:1.7}
+body.proj .page .nat li{font-size:16px}
+body.proj .nat h4{font-size:18px}
+body.proj .page .foot-supp p{font-size:15px}
+@media (max-width:900px){.nations{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="blobs" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div>
+
+<header class="top"><div class="in">
+  <div>
+    <div class="kick">教育行政專題研究｜第 14 週 · 學生參與大學治理｜導讀報告</div>
+    <h1><span class="ph">學生是顧客，</span><span class="ph">還是積極行動者？</span><br><span class="ph">重新理解學生在大學治理</span><span class="ph">與品質保證中的角色</span></h1>
+    <p class="en-t">Naylor, R., Dollinger, M., Mahat, M., &amp; Khawaja, M. (2021). Students as customers versus as active agents: Conceptualising the student role in governance and quality assurance. <i>Higher Education Research &amp; Development, 40</i>(5), 1026–1039.</p>
+    <div class="meta">
+      <span><b>授課教師</b>陳宏彰 老師</span>
+      <span><b>導讀日期</b>2026 年 12 月 10 日</span>
+      <span><b>導讀人</b>沛萱</span>
+    </div>
+  </div>
+<div class="crew" aria-hidden="true">
+    <svg class="deco" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet">
+      <!-- 大學建築 -->
+      <g opacity=".95" transform="translate(-118 22)"><g class="bob d3">
+        <path d="M150 58 L200 30 L250 58 Z" fill="#F3C9AE"/>
+        <rect x="156" y="58" width="88" height="8" rx="3" fill="#F3C9AE"/>
+        <rect x="160" y="66" width="80" height="44" fill="#FFFDF8"/>
+        <rect x="168" y="70" width="8" height="36" rx="3" fill="#F7DCC8"/><rect x="186" y="70" width="8" height="36" rx="3" fill="#F7DCC8"/>
+        <rect x="206" y="70" width="8" height="36" rx="3" fill="#F7DCC8"/><rect x="224" y="70" width="8" height="36" rx="3" fill="#F7DCC8"/>
+        <rect x="152" y="108" width="96" height="8" rx="3" fill="#F3C9AE"/>
+        <circle cx="200" cy="46" r="5" fill="#FFD36B"/>
+      </g></g>
+      <g fill="#fff" class="bob d2"><circle cx="312" cy="44" r="15"/><circle cx="332" cy="38" r="19"/><circle cx="352" cy="46" r="13"/><rect x="302" y="44" width="62" height="15" rx="7.5"/></g>
+      <g fill="#fff" class="bob d1"><circle cx="236" cy="22" r="10"/><circle cx="252" cy="17" r="13"/><circle cx="267" cy="22" r="9"/><rect x="229" y="21" width="45" height="11" rx="5.5"/></g>
+      <!-- 打勾徽章與星星 -->
+      <g class="tw d1"><circle cx="140" cy="196" r="11" fill="#9FDCC3"/><path d="M134.5 196 l4 4 l7.5 -8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <path class="tw" fill="#FFD36B" d="M286 108 C288 115 288 115 295 117 C288 119 288 119 286 126 C284 119 284 119 277 117 C284 115 284 115 286 108Z"/>
+      <path class="tw d2" fill="#FFD36B" d="M24 150 C25.5 155 25.5 155 30 156.5 C25.5 158 25.5 158 24 163 C22.5 158 22.5 158 18 156.5 C22.5 155 22.5 155 24 150Z"/>
+      <path class="tw d3" fill="#FF8FA3" d="M378 170s-7-4.5-7-9.6a4 4 0 0 1 7-2.6 4 4 0 0 1 7 2.6c0 5.1-7 9.6-7 9.6z"/>
+    </svg>
+
+    <!-- 水獺：把選票投進票箱（學生代表選舉） -->
+    <svg class="otter bob" viewBox="0 0 160 180">
+      <ellipse cx="80" cy="172" rx="48" ry="7" fill="rgba(122,74,50,.14)"/>
+      <ellipse cx="130" cy="150" rx="24" ry="9" transform="rotate(-22 130 150)" fill="#9A6038"/>
+      <ellipse cx="80" cy="114" rx="44" ry="50" fill="#C08452"/>
+      <ellipse cx="80" cy="124" rx="30" ry="34" fill="#FFEACB"/>
+      <circle cx="50" cy="34" r="10" fill="#C08452"/><circle cx="50" cy="34" r="5" fill="#9A6038"/>
+      <circle cx="110" cy="34" r="10" fill="#C08452"/><circle cx="110" cy="34" r="5" fill="#9A6038"/>
+      <circle cx="80" cy="62" r="37" fill="#C08452"/>
+      <ellipse cx="80" cy="75" rx="21" ry="15" fill="#FFEACB"/>
+      <circle cx="65" cy="58" r="4.4" fill="#4A3A32"/><circle cx="66.4" cy="56.6" r="1.4" fill="#fff"/>
+      <circle cx="95" cy="58" r="4.4" fill="#4A3A32"/><circle cx="96.4" cy="56.6" r="1.4" fill="#fff"/>
+      <ellipse cx="80" cy="69" rx="5.5" ry="3.8" fill="#4A3A32"/>
+      <path d="M74 76 Q77 80 80 76 Q83 80 86 76" fill="none" stroke="#4A3A32" stroke-width="2" stroke-linecap="round"/>
+      <ellipse cx="56" cy="74" rx="7.5" ry="4.5" fill="#FF8FA3" opacity=".75"/><ellipse cx="104" cy="74" rx="7.5" ry="4.5" fill="#FF8FA3" opacity=".75"/>
+      <!-- 選票 -->
+      <rect x="66" y="84" width="28" height="34" rx="4" fill="#fff"/>
+      <path d="M72 98 l5 5 l10 -11" fill="none" stroke="#E8775A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <ellipse cx="62" cy="112" rx="8" ry="11" transform="rotate(-25 62 112)" fill="#A86C40"/>
+      <ellipse cx="98" cy="112" rx="8" ry="11" transform="rotate(25 98 112)" fill="#A86C40"/>
+      <!-- 票箱 -->
+      <rect x="44" y="118" width="72" height="46" rx="10" fill="#FFD36B"/>
+      <rect x="44" y="118" width="72" height="10" rx="5" fill="#F5BE45"/>
+      <rect x="64" y="121" width="32" height="4" rx="2" fill="#7A4A32"/>
+      <path d="M80 152s-8-5-8-10.6a4.5 4.5 0 0 1 8-2.8 4.5 4.5 0 0 1 8 2.8c0 5.6-8 10.6-8 10.6z" fill="#FF8FA3"/>
+      <ellipse cx="62" cy="168" rx="14" ry="6" fill="#9A6038"/><ellipse cx="98" cy="168" rx="14" ry="6" fill="#9A6038"/>
+    </svg>
+
+    <!-- 刺蝟：拿著評鑑檢核板（品質保證） -->
+    <svg class="hog bob d1" viewBox="0 0 190 150">
+      <ellipse cx="88" cy="140" rx="60" ry="7" fill="rgba(122,74,50,.14)"/>
+      <path d="M18 116 L24 92 L16 82 L34 72 L30 56 L50 54 L52 38 L70 44 L82 28 L94 42 L112 36 L116 52 L136 54 L134 70 L152 80 L144 92 L152 116 Z" fill="#6E4C3B"/>
+      <ellipse cx="85" cy="112" rx="66" ry="28" fill="#6E4C3B"/>
+      <ellipse cx="85" cy="106" rx="36" ry="29" fill="#FFEACB"/>
+      <circle cx="72" cy="100" r="4.2" fill="#4A3A32"/><circle cx="73.3" cy="98.7" r="1.3" fill="#fff"/>
+      <circle cx="98" cy="100" r="4.2" fill="#4A3A32"/><circle cx="99.3" cy="98.7" r="1.3" fill="#fff"/>
+      <circle cx="85" cy="112" r="5" fill="#4A3A32"/>
+      <ellipse cx="62" cy="114" rx="7" ry="4.2" fill="#FF8FA3" opacity=".75"/><ellipse cx="108" cy="114" rx="7" ry="4.2" fill="#FF8FA3" opacity=".75"/>
+      <!-- 檢核板 -->
+      <g transform="rotate(8 160 96)">
+        <rect x="136" y="64" width="46" height="60" rx="7" fill="#C08452"/>
+        <rect x="141" y="72" width="36" height="47" rx="4" fill="#fff"/>
+        <rect x="150" y="60" width="18" height="9" rx="4" fill="#9A6038"/>
+        <path d="M145 82 l3 3 l5 -6" fill="none" stroke="#5DB592" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="157" y="80" width="15" height="4" rx="2" fill="#F3D9C4"/>
+        <path d="M145 95 l3 3 l5 -6" fill="none" stroke="#5DB592" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="157" y="93" width="15" height="4" rx="2" fill="#F3D9C4"/>
+        <circle cx="149" cy="108" r="3.5" fill="#FFD36B"/>
+        <rect x="157" y="106" width="15" height="4" rx="2" fill="#F3D9C4"/>
+      </g>
+      <ellipse cx="136" cy="112" rx="9" ry="7" fill="#553828"/>
+      <ellipse cx="64" cy="137" rx="12" ry="6" fill="#553828"/><ellipse cx="106" cy="137" rx="12" ry="6" fill="#553828"/>
+    </svg>
+
+    <!-- 企鵝：舉手發言（學生聲音） -->
+    <svg class="peng bob d2" viewBox="0 -30 160 202">
+      <ellipse cx="70" cy="164" rx="40" ry="6" fill="rgba(122,74,50,.14)"/>
+      <!-- 對話框 -->
+      <g class="tw d3">
+        <rect x="104" y="-26" width="52" height="34" rx="14" fill="#fff"/>
+        <path d="M114 6 L110 18 L124 7 Z" fill="#fff"/>
+        <circle cx="118" cy="-9" r="3.6" fill="#E8775A"/><circle cx="130" cy="-9" r="3.6" fill="#FFD36B"/><circle cx="142" cy="-9" r="3.6" fill="#9FDCC3"/>
+      </g>
+      <ellipse cx="24" cy="112" rx="9" ry="25" transform="rotate(16 24 112)" fill="#6B819B"/>
+      <ellipse cx="112" cy="58" rx="9" ry="26" transform="rotate(28 112 58)" fill="#6B819B"/>
+      <ellipse cx="70" cy="98" rx="44" ry="61" fill="#7E95B0"/>
+      <ellipse cx="70" cy="112" rx="30" ry="44" fill="#FFFFFF"/>
+      <ellipse cx="70" cy="62" rx="28" ry="22" fill="#FFFFFF"/>
+      <circle cx="60" cy="58" r="4.2" fill="#4A3A32"/><circle cx="61.3" cy="56.7" r="1.3" fill="#fff"/>
+      <circle cx="80" cy="58" r="4.2" fill="#4A3A32"/><circle cx="81.3" cy="56.7" r="1.3" fill="#fff"/>
+      <path d="M63 66 L77 66 L70 75 Z" fill="#F4A142"/>
+      <ellipse cx="51" cy="68" rx="6.5" ry="4" fill="#FF8FA3" opacity=".75"/><ellipse cx="89" cy="68" rx="6.5" ry="4" fill="#FF8FA3" opacity=".75"/>
+      <rect x="30" y="80" width="80" height="15" rx="7.5" fill="#E8775A"/>
+      <rect x="40" y="88" width="15" height="32" rx="6" transform="rotate(-10 47 104)" fill="#E8775A"/>
+      <rect x="42" y="110" width="12" height="4" rx="2" transform="rotate(-10 48 112)" fill="#FFD36B"/>
+      <ellipse cx="56" cy="158" rx="13" ry="6" fill="#F4A142"/><ellipse cx="84" cy="158" rx="13" ry="6" fill="#F4A142"/>
+    </svg>
+  </div>
+</div></header>
+
+<nav class="sn"><div class="in">
+  <a href="#intro">導讀摘要</a>
+  <a href="#p1">壹、文章重點導讀</a>
+  <a href="#p2">貳、臺灣案例</a>
+  <a href="#p3">參、以框架評析</a>
+  <a href="#p4">肆、個人省思</a>
+  <a href="#p5">伍、問題討論</a>
+  <a href="#ref">參考文獻</a>
+</div></nav>
+
+<main>
+
+<!-- ================= 導讀摘要 ================= -->
+<section class="s page" id="intro">
+<h2><span class="no">♥</span>導讀摘要</h2>
+<div class="thesis">
+  <div class="lab">一句話主旨</div>
+  <p>當大學把學生當成「顧客」與外部利害關係人，學生在治理與品保中就只剩下被諮詢的位置；作者主張釐清學生在全國與校內兩層治理中的角色，讓學生從「評估者」逐步走向「變革推動者」，而且這種參與必須涵蓋多元背景的學生。</p>
+</div>
+<div class="grid3">
+  <div class="mini"><h4>研究方法</h4><p>批判性敘事文獻回顧：檢索 2000–2019 年澳洲高教治理與學生參與的研究、政策文件及立場論述，依文獻對領域的重要性與貢獻度篩選。</p></div>
+  <div class="mini"><h4>分析焦點</h4><p>以澳洲為實證錨點，剖析學生在「全國高教治理」與「大學校內治理」中如何窄化為顧客，並聚焦大眾化、學生多樣性與結構性不平等對品保的限制。</p></div>
+  <div class="mini"><h4>核心主張</h4><p>建構「兩層級 × 四角色」概念架構；呼籲透過<b>角色清晰化</b>與<b>同僚關係制度化</b>，讓多元學生實質參與治理，同時回應教育公平與品質提升。</p></div>
+</div>
+<div class="key"><b class="kl">講者重點</b><span>本導讀分三段：先看作者如何診斷澳洲（壹），再把同一套框架放到臺灣（貳），最後評析臺灣落在框架的哪裡（參）。</span></div>
+</section>
+
+<!-- ================= 壹 ================= -->
+<section class="page cover" id="p1">
+  <div class="cover-no">壹</div>
+  <h2 class="cover-title">文章重點導讀</h2>
+  <ol class="agenda"><li>全文地圖：研究問題、核心主張與論證脈絡</li><li>一、問題意識：大學為何把學生定位成「顧客」？</li><li>二、雙層級治理現況：全國體系與校內機制</li><li>三、轉向與挑戰：參與式治理 vs. 學生多樣性</li><li>四、核心貢獻：兩層級 × 四角色概念架構</li><li>延伸：學生參與為何同時關乎公平與品質？</li><li>導讀人評析：全文心智圖</li></ol>
+</section>
+
+<section class="s page" id="p1-0">
+<h2><span class="no">◎</span>全文地圖：問題、主張與論證脈絡</h2>
+<div class="grid2">
+  <div class="mini"><h4>研究問題</h4><p>高教研究常談「學生參與」——學生如何投入學習、融入校園。但當大學要決定<b>什麼是好的教育、應如何評估</b>時，學生究竟以什麼身分參與？既有架構很少回答這個問題。</p></div>
+  <div class="mini"><h4>核心主張</h4><p>大學應讓<b>不同處境的學生</b>都能參與界定與改善教育品質；為此須先釐清學生在全國與校內兩層治理中的角色。</p></div>
+</div>
+<h3>論證脈絡</h3>
+<div class="flow">
+  <div class="fl"><span class="tg">問題</span><p>學生的多重身分窄化為「顧客」；成本由國家轉嫁學生是主因之一。</p><span class="ar">→</span></div>
+  <div class="fl"><span class="tg">缺口</span><p>「學生參與」文獻多談學習投入，少談學生在治理與品保中的位置。</p><span class="ar">→</span></div>
+  <div class="fl"><span class="tg">診斷</span><p>澳洲：制度要求設學生代表，卻沒說清楚代表能做什麼。</p><span class="ar">→</span></div>
+  <div class="fl"><span class="tg">建構</span><p>以參與式治理為據，提出「兩層級 × 四角色」架構。</p><span class="ar">→</span></div>
+  <div class="fl"><span class="tg">結論</span><p>強力主張<b>角色清晰</b>，並讓多元學生都能進入討論。</p></div>
+</div>
+<div class="key"><b class="kl">講者重點</b><span>整篇文章其實在問一件事：學生在大學裡，到底有權決定什麼？</span></div>
+</section>
+
+<section class="s page" id="p1-1">
+<h2><span class="no">一</span>問題意識：大學為何把學生定位成「顧客」？</h2>
+<p>歷史上，學生與大學的關係有多種面貌；近年的理解卻逐漸窄化，愈來愈集中在「顧客」這一端。</p>
+<div class="spectrum"><span>同儕或資淺同僚</span><i>・</i><span>大學共同體的公民</span><i>・</i><span>受治理者</span><i>・</i><span>門徒</span><i>・</i><span>委託人</span><i>→</i><span class="now">顧客</span></div>
+<div class="grid3" style="margin-top:16px">
+  <div class="mini"><h4>1. 法規地位與策略實務分裂</h4><p>作者任職的 La Trobe University：創校法規把學生列為大學的重要構成成員，與教職員、理事會並列；但策略計畫（類似臺灣的校務發展計畫）卻把學生視為大學之外、由大學提供服務的群體。</p></div>
+  <div class="mini"><h4>2. 大眾化與成本轉移</h4><p>Tight（2018）指出，參與率上升使大學營運成本增加，原由國家承擔的費用逐漸轉由學生負擔（如學費與 HECS 助學貸款），關係因此容易被理解為「付費—提供服務」的交換。</p></div>
+  <div class="mini"><h4>3. 「學生參與」文獻的沉默</h4><p>student engagement 涵蓋學業與社交融入（Zepke, 2015; Kahu, 2013），卻少談學生在治理與品保中的角色；相關策略又常借用行銷語彙（Carey, 2013），學生於是被限縮為外部利害關係人。</p></div>
+</div>
+<div class="key"><b class="kl">講者重點</b><span>同一所大學，法規說學生是「成員」、策略計畫說學生是「服務對象」——這個矛盾就是全文的起點。</span></div>
+</section>
+
+<section class="s page" id="p1-2">
+<h2><span class="no">二</span>雙層級治理現況：全國體系與校內機制的落差</h2>
+<p>大學治理與高等教育品質是長期的研究議題（Tight, 2018）；Billing（2004）指出，確保高教品質的過程同時包含「發展」（品質提升與規劃）與「判定」（認證與課責）兩個面向。作者從全國與校內兩層檢視澳洲：參與管道雖在，但學生能扮演什麼角色、意見能否影響決策，仍不清楚。</p>
+<div class="scroll"><table>
+<caption>表 1　澳洲學生參與治理的雙層級現況（整理自 Naylor et al., 2021）</caption>
+<thead><tr><th style="width:12%">層級</th><th style="width:17%">機構或管道</th><th>學生參與方式</th><th>限制與困境</th></tr></thead>
+<tbody>
+<tr><th rowspan="3">全國高教治理<br><small>system</small></th><td><b>AUQA 澳洲大學品質保證機構</b><small>2000–2011</small></td><td>稽核小組抽樣訪談大學生與研究生，意見作為評估資料，學生僅是資訊提供者。</td><td>當時尚未訂定大學治理應如何納入學生代表的標準。</td></tr>
+<tr><td><b>高等教育品質與標準署（TEQSA）</b><small>2011 年設立，2012 年起監管</small></td><td>《高等教育標準架構》要求大學依規模與業務範圍，在審議與決策程序中納入學生代表並鼓勵參與——從自願變成法規義務。</td><td>未明定代表來源、人數、資格、角色與權利；學生在全國品保程序中的角色仍不明確。</td></tr>
+<tr><td><b>全國性學生組織（NUS、CAPA）</b></td><td>以外部利害關係人身分，透過倡議與遊說反映學生訴求。</td><td>主要從體制外發揮影響，直接參與高教治理或決策的空間有限。</td></tr>
+<tr><th rowspan="3">大學校內治理<br><small>institutional</small></th><td><b>大學校務理事會</b><small>主要治理機構</small></td><td>設有經選舉產生、任期一年的學生代表，通常由當選的學生會會長依職務兼任。</td><td>未必能反映學生群體的多樣性，或提出超越個人經驗的觀點。</td></tr>
+<tr><td><b>學術委員會</b><small>學術標準與品保</small></td><td>在課責與 KPI 要求下角色日益重要，部分設有少數學生席次，多由學生會選出。</td><td>成員地位與權力有落差，學生意見可能被忽略或淡化。</td></tr>
+<tr><td><b>學生議會或委員會</b></td><td>將重要議題與建議提交教學與學習委員會或其他學術委員會。</td><td>許多以非正式方式運作，範圍僅限個別學科。</td></tr>
+</tbody></table></div>
+
+</section>
+
+<section class="s page cont">
+<h2 class="ct"><span class="no">⋯</span>二、雙層級治理現況<small>（續）</small></h2>
+<h3>學生參與遭邊緣化的四大原因</h3>
+<div class="grid2">
+  <div class="mini"><h4>1. 制度抗拒</h4><p>大學長期不願承認學生是具正當地位的利害關係人與積極行動者（Naylor, 2019）。</p></div>
+  <div class="mini"><h4>2. 學運退潮、成本偏高</h4><p>1967–1974 年間學運爭取到學生席位，但後續學生團體逐漸不活躍，加上學生參與成本高，大學推動的動能消退（Barcan &amp; Cahill, 2003）。</p></div>
+  <div class="mini"><h4>3. 時間被生計擠壓</h4><p>學生待在校園與課堂的時間減少（Krause &amp; Coates, 2008）；生活成本與學費上漲迫使學生打工，無暇參與治理（Jogaratnam &amp; Buchanan, 2004）。</p></div>
+  <div class="mini"><h4>4. 文化與研究仍不成熟</h4><p>基於文化與經濟因素，澳洲學生的治理能動性不如某些國家（Tanaka, 2019）；相較之下，歐洲學生聯盟（ESU）2011 年《布達佩斯宣言》主張學生是高教機構的平等夥伴。相關研究仍在發展，各校差異大。</p></div>
+</div>
+<div class="note" style="margin-top:12px">要分清楚：<b>全國機構要求各大學設學生代表，不等於學生已參與全國品質政策的制定</b>。</div>
+<div class="key"><b class="kl">講者重點</b><span>澳洲的關鍵詞是「從善意變成合規」：法規要求有學生代表，卻沒說代表能做什麼——一個席位就能過關。</span></div>
+</section>
+
+<section class="s page" id="p1-3">
+<h2><span class="no">三</span>轉向與挑戰：參與式治理 vs. 學生多樣性</h2>
+<div class="card">
+  <h4 style="margin:0 0 6px">1. 參與式治理與共同創造的拉扯</h4>
+  <p style="margin:0">受公共政策「參與式治理」思潮影響，高教界開始反對把學生<b>他者化（othering）</b>，主張透過共同創造（co-creation）讓學生成為課程設計與評量的協作者（Bovill et al., 2011; Dollinger, Lodge, &amp; Coates, 2018），甚至成為決策者與變革推動者，屬於「創新民主化」的一環。但實務上，學生常因缺乏協作經驗或角色不清而無所適從，各國文化的接納度也不同（Carey, 2018; Tight, 2018）。同樣叫「共創」，共同設計課程與協助校方宣傳的治理意義差很多——要先問：學生能決定的是<b>宣傳內容、課程設計，還是學校訂定品質標準的方式</b>？</p>
+</div>
+<h3>2. 學生多樣性的結構性不平等</h3>
+<p>大學生組成日益多元（Marginson, 2016），但結構性不平等不只限制弱勢學生的基本學習，也讓他們難以進入學生代表制度與品保對話：</p>
+<div class="flow" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+  <div class="fl"><span class="tg">資源耗竭</span><p>依 Bourdieu 文化資本與「工作要求—資源模型」，弱勢學生的學業與生計成本較高，時間精力耗盡，無力參與治理（Naylor &amp; Mifsud, 2019）。</p><span class="ar">→</span></div>
+  <div class="fl"><span class="tg">社交網絡與歸屬感</span><p>學生會席次高度依賴特定社交網絡（Brooks et al., 2015）；組織外的學生常因資訊不足、自認是短期過客而退出（Planas et al., 2013）。</p><span class="ar">→</span></div>
+  <div class="fl"><span class="tg">衝擊品質保證</span><p>代表性不足不只是不公平，也讓弱勢群體的結構性障礙「不被看見、不被處理」，進而限制大學的整體教育品質。</p></div>
+</div>
+<div class="key"><b class="kl">講者重點</b><span>本文最有力的一步：把「誰能參與」從公平問題，推進成品質問題。</span></div>
+</section>
+
+<section class="s page" id="p1-4">
+<h2><span class="no">四</span>核心貢獻：學生作為品保「積極行動者」的概念架構</h2>
+<p>為解決角色模糊與代表單一化，作者整合 Kay、Dunne 與 Hutchinson（2010）的四種角色，與兩個治理層級交叉，主張引導學生從被動的「評估者」逐步走向主導未來的「變革推動者」。</p>
+<div class="ladder" aria-hidden="true">
+  <div class="l1"><b>1. 評估者</b>提供回饋</div>
+  <div class="l2"><b>2. 參與者</b>擁有席位</div>
+  <div class="l3"><b>3. 夥伴</b>共同形塑</div>
+  <div class="l4"><b>4. 變革推動者</b>主導未來</div>
+</div>
+<div class="scroll"><table>
+<caption>表 2　學生作為品保中積極行動者的概念架構（兩層級 × 四角色）</caption>
+<thead><tr><th style="width:13%"></th><th>1. 評估者</th><th>2. 參與者</th><th>3. 夥伴</th><th>4. 變革推動者</th></tr></thead>
+<tbody>
+<tr><th>角色定義</th><td>透過問卷、工作坊或委員會提供回饋，協助改善大學運作。</td><td>參與課程規劃、政策代表等各類決策活動。</td><td>以積極而真實的方式（少數情況採平等地位）形塑校務結構與政策。</td><td>擔任領導者，管理並主導高教制度與活動的未來走向。</td></tr>
+<tr><th>全國高教治理</th><td>向外部品保機構提供回饋（問卷、受訪）；<b>目前澳洲多停留於此</b>。</td><td>在外部品保機構中設有學生代表席位。</td><td>有機會參與並形塑外部品保政策與實踐。</td><td>具備能動性並擔任領導者，主導外部品保的未來發展。</td></tr>
+<tr><th>大學校內治理</th><td>就內部品保向學校機構（如學術委員會）提供回饋。</td><td>在校務理事會或各品保委員會中設有學生代表席位。</td><td>透過實務參與或政策制定形塑內部品保。</td><td>具備能動性並擔任領導者，主導內部品保的未來發展。</td></tr>
+</tbody></table></div>
+<p class="cite" style="margin-top:6px">讀表提醒：每一格描述的是<b>可能的權責</b>，不是各國現況統計。用詞上，正文第三類也包含共同創造者與專家，第四類稱 change agents；表 1 原表最右欄則寫 students as active agents。</p>
+
+</section>
+
+<section class="s page cont">
+<h2 class="ct"><span class="no">⋯</span>四、核心貢獻<small>（續）</small></h2>
+<h3>推動架構落地的依據與策略</h3>
+<div class="grid2">
+  <div class="mini"><h4>1. 破除顧客迷思</h4><p>以顧客而非學習者自居的學生，學業表現與滿意度都較低（Bunce et al., 2017; Halbesleben &amp; Wheeler, 2009）。</p></div>
+  <div class="mini"><h4>2. 以集體責任化解抗拒</h4><p>面對學者對釋放權力的不安、對學生不夠成熟的疑慮（Bovill, 2014; Zuo &amp; Ratsoy, 1999），應視學生為同僚利害關係人，以尊重、互惠與責任緩解衝突（Cook-Sather et al., 2014）。</p></div>
+  <div class="mini"><h4>3. 把同僚公民角色制度化</h4><p>「同僚關係」與「組織公民行為」應透過策略規劃與品質評量正式納入（Hatfield, 2006），否則非正式參與遍地開花，學生進入正式治理的機會反而流失（Klemenčič, 2012）。</p></div>
+  <div class="mini"><h4>4. 接納多元觀點</h4><p>不同背景的學生對「何謂成功與品質」理解不同（Naylor, 2017; O'Shea &amp; Delahunty, 2018）；以政策界定參與方式、培訓與規模，可豐富決策視角。</p></div>
+</div>
+<p class="cite">註：本部分引用之文獻（如 Tight, 2018；Bunce et al., 2017）皆轉引自 Naylor et al.（2021），完整書目請見原文參考文獻。</p>
+</section>
+
+<!-- ================= 貳 ================= -->
+<section class="s page" id="p1-5">
+<h2><span class="no">◎</span>延伸：學生參與為何同時關乎「公平」與「品質」？</h2>
+<div class="card" style="margin-top:6px">
+  <h4 style="margin:0 0 6px">從一個情境開始<small style="font-weight:400;color:var(--muted);font-size:12.5px;margin-left:8px">（說明用假設例，非論文案例）</small></h4>
+  <p style="margin:0">假設一位<b>在職生</b>的必修課實習時段和工作時間衝突。如果他只能填問卷，學校知道有困難，但要不要改、怎麼改由學校決定；如果他能進入課程委員會，甚至和教師一起設計替代時段，這個問題才可能真正被處理。問題是：<b>像他這樣的學生，通常最沒有時間參與。</b></p>
+</div>
+<div class="grid2">
+  <div class="mini"><h4>公平：誰走得進會議室？</h4>
+    <ul>
+      <li>弱勢學生的學業與生計成本較高，時間精力被耗盡（Naylor &amp; Mifsud, 2019）。</li>
+      <li>學生會席次依賴特定社交網絡；組織外的學生甚至不知道誰代表自己（Brooks et al., 2015; Planas et al., 2013）。</li>
+      <li>代表工作需要額外的時間、人脈與制度知識，<b>最常遇到障礙的學生，最難參與</b>。</li>
+    </ul></div>
+  <div class="mini"><h4>品質：學校看得見哪些問題？</h4>
+    <ul>
+      <li>缺少這些學生的經驗，行政安排或學習要求本身造成的障礙，就會「不被看見、不被處理」。</li>
+      <li>不同背景的學生對「成功」理解不同（Naylor, 2017; O'Shea &amp; Delahunty, 2018），<b>品質的定義本身也需要他們參與</b>。</li>
+    </ul></div>
+</div>
+<div class="note" style="margin-top:14px">作者的推論鏈：<b>結構性不平等 → 參與機會不均 → 代表性不足 → 品質判斷出現盲點</b>。因此「誰能參與」既是公平問題，也是品質問題。</div>
+<div class="key"><b class="kl">講者重點</b><span>這是本文和一般「學生參與」文獻最不同的地方：把公平與品質放在同一條推論鏈上。</span></div>
+</section>
+
+<section class="s page" id="p1-6">
+<h2><span class="no">◎</span>導讀人評析：全文心智圖</h2>
+<div class="mm"><svg class="mm-lines" aria-hidden="true"></svg>
+  <div class="mm-b l"><h4>研究問題</h4>
+    <p><b>誰能界定教育品質</b>：當大學決定什麼是好的教育時，學生以什麼身分參與？</p></div>
+  <div class="mm-root"><span>學生與<br>大學治理</span><small>學生在大學裡<br>有權決定什麼？</small></div>
+  <div class="mm-b r"><h4>理論框架</h4>
+    <p><b>參與式治理</b>：學生是對共同事務有發言資格的成員，而非外部顧客。</p>
+    <p><b>資本與資源差異</b>：時間、人脈與制度知識的落差，決定誰能進入參與現場。</p></div>
+  <div class="mm-b l"><h4>研究方法</h4>
+    <p><b>批判性敘事回顧</b>：依重要性與貢獻選文，帶有作者判斷。</p>
+    <p><b>澳洲制度脈絡</b>：以 2000–2019 年澳洲政策與研究為實證錨點。</p></div>
+  <div class="mm-b r"><h4>研究發現</h4>
+    <p><b>設席與影響有落差</b>：法規要求設學生代表，卻沒說代表能做什麼。</p>
+    <p><b>代表網絡可能排除異見</b>：代表多出自特定社交圈，組織外學生的經驗容易缺席。</p></div>
+  <div class="mm-b l"><h4>研究貢獻</h4>
+    <p><b>四種角色</b>：評估者、參與者、夥伴、變革推動者，權責由淺到深。</p>
+    <p><b>兩個治理層級</b>：分開檢視學生在校內品保與全國外部品保中的位置。</p></div>
+  <div class="mm-b r"><h4>研究限制</h4>
+    <p><b>代表性待查</b>：學生代表能涵蓋多少不同經驗，仍需研究。</p>
+    <p><b>成效待驗證</b>：讓學生角色往右移是否真能改善品質，尚未實證。</p></div>
+</div>
+</section>
+
+<section class="page cover" id="p2">
+  <div class="cover-no">貳</div>
+  <h2 class="cover-title">案例：臺灣學生參與大學治理與高教品保</h2>
+  <ol class="agenda"><li>一、《大學法》學生參與校務的條文與現況</li><li>二、《大學評鑑辦法》與品保：學生在哪裡？</li><li>三、校外的高教治理管道</li></ol>
+</section>
+
+<section class="s page" id="p2-1">
+<h2><span class="no">一</span>《大學法》學生參與校務的條文與現況</h2>
+<div class="scroll"><table>
+<caption>表 3　《大學法》中與學生參與相關的核心條文</caption>
+<thead><tr><th style="width:15%">核心條文</th><th>現行規範與現況</th><th style="width:34%">與文獻議題的連結</th></tr></thead>
+<tbody>
+<tr><th>第 5 條｜自我評鑑</th><td>大學應定期對教學、研究、服務、輔導、校務行政及<b>學生參與</b>等事項進行自我評鑑；教育部應定期辦理大學評鑑，相關辦法由教育部定之（即《大學評鑑辦法》）。</td><td>「學生參與」本身被列為自我評鑑事項，是品保制度的法源。</td></tr>
+<tr><th>第 9 條｜校長遴選</th><td>公立大學校長遴選委員會由校務會議推選之學校代表、校友及社會公正人士、教育部代表組成。</td><td>未明文保障學生席次，由各校自訂，是修法爭點之一。</td></tr>
+<tr><th>第 15 條｜校務會議</th><td>校務會議議決校務重大事項；教師代表不得少於全體二分之一，<b>學生代表應經選舉產生，不得少於全體十分之一</b>。</td><td>學生在最高議決機構的法定最低比例，<b>至今仍為十分之一</b>。教育部 2026 年 9 月發函建議各校提高至 1/8，相關修法仍在審查。</td></tr>
+<tr><th>第 33 條｜學生會</th><td>經選舉產生之學生代表，出席與其<b>學業、生活及訂定獎懲有關規章</b>之會議；大學應「輔導」學生成立學生會；應建立學生申訴制度（第 33-1、33-2 條）。</td><td>以「正面表列」界定學生可出席的會議；「輔導」一詞被學生團體批評為干預自治（蔡一愷、陳估熊，2022）。</td></tr>
+</tbody></table></div>
+
+<div class="note" style="margin-top:12px"><b>修法焦點在比例</b>：2022 年初審曾提 1/5，未三讀；2026 年大學校院協會主張 1/10 至 1/8，學生團體主張 1/8 為底線、1/5 為目標；教育部 9 月先以函文建議 1/8，第 15 條草案仍在委員會審查。</div>
+</section>
+
+<section class="s page" id="p2-2">
+<h2><span class="no">二</span>《大學評鑑辦法》與品保：學生在哪裡？</h2>
+<p>依《大學法》第 5 條，學生參與已是大學自我評鑑事項；在《大學評鑑辦法》架構下，臺灣高教品保可分成<b>外部評鑑</b>、<b>內部品保</b>，以及教育部用來引導學校的<b>政策工具</b>三塊。</p>
+
+<p class="cite" style="margin:14px 0 4px;font-weight:700;color:var(--title)">圖 1　臺灣高教品保體系全貌</p>
+<div class="qa-map">
+  <div class="mini"><h4>外部評鑑（全國層級）</h4>
+    <ul>
+      <li><b>校務評鑑</b>：教育部委託高教評鑑中心，目前第三週期（112–114 年），採認可制。</li>
+      <li><b>院系所及學位學程評鑑</b>：2017 年起不再強制，學校可委託評鑑機構辦理「品質保證認可」。</li>
+      <li><b>學門評鑑、專案評鑑</b>：依需要辦理，例如師資培育評鑑。</li>
+      <li><b>專業學門認證</b>：系所可透過國內外認證檢視教學與課程品質，例如管科會 ACCBE 的商管教育認證。</li>
+    </ul>
+    <span class="who">學生：實地訪評時受晤談（評估者）</span></div>
+  <div class="mini"><h4>內部品保（校內層級）</h4>
+    <ul>
+      <li><b>校內自我評鑑</b>：校務評鑑、學術單位評鑑等，依各校自訂辦法辦理。</li>
+      <li><b>自辦品保</b>：系所自辦評鑑，機制與結果送高教評鑑中心「認定」——「學校自辦、外部認定」的混合型態。</li>
+      <li><b>教學與課程品保、校務研究</b>：教學評量、學習成效分析等。</li>
+    </ul>
+    <span class="who">學生：填問卷、受訪；是否進入自評小組由各校決定</span></div>
+  <div class="mini"><h4>政策工具（教育部引導）</h4>
+    <ul>
+      <li><b>免評機制</b>：《大學評鑑辦法》第 5 條，自我評鑑機制經認定通過者，得申請免受外部評鑑。</li>
+      <li><b>補助自主品保</b>：《教育部補助大專校院自主辦理系所品質保證要點》，補助學校委託認證或自辦品保。</li>
+      <li><b>退場與整併</b>：《私立高級中等以上學校退場條例》配合專案輔導，維持整體教育品質。</li>
+    </ul>
+    <span class="who">學生：退場審議會設學生委員（參與者）</span></div>
+</div>
+</section>
+
+<section class="s page cont">
+<h2 class="ct"><span class="no">⋯</span>二、評鑑與品保<small>（續）</small></h2>
+<div class="scroll"><table>
+<caption>表 4　《大學評鑑辦法》第 3 條的四類評鑑與學生角色</caption>
+<thead><tr><th style="width:17%">評鑑類別</th><th>內容與辦理方式</th><th style="width:10%">層級</th><th style="width:12%">內部／外部</th><th style="width:24%">學生角色</th></tr></thead>
+<tbody>
+<tr><th>① 校務評鑑</th><td>全校整體事務，每 4–7 年一次；高教評鑑中心受託辦理，採認可制。</td><td>全國</td><td>外部</td><td>實地訪評設<b>學生晤談</b>時段；指標 1-4 將學生列為「互動關係人」（評估者）</td></tr>
+<tr><th>② 院系所及學位學程評鑑</th><td>2017 年起由學校選擇：(a) 自辦品保，送高教評鑑中心認定；(b) 委託評鑑機構辦理品質保證認可。</td><td>(a) 校內<br>(b) 全國</td><td>(a) 內部、外部認定<br>(b) 外部</td><td>實地訪評皆有<b>學生／畢業生晤談或座談</b>（評估者）</td></tr>
+<tr><th>③ 學門評鑑</th><td>特定領域院系所或學程的研究、教學與服務成效，依需要辦理。</td><td>全國</td><td>外部</td><td>未見特別規定</td></tr>
+<tr><th>④ 專案評鑑</th><td>基於特定目的辦理，例如大學校院師資培育評鑑。</td><td>全國</td><td>外部</td><td>依各專案計畫</td></tr>
+</tbody></table></div>
+<p class="cite">校內自我評鑑依《大學法》第 5 條辦理，不屬於上述四類；學生在其中的角色沒有統一規定。</p>
+<div class="card supp foot-supp">
+  <p style="margin:0"><b>補充｜專業認證的國際接軌：</b>管科會所屬的華文商管教育認證組織（ACCBE）推動「華文商管學院認證」（ACCSB），2026 年 9 月 28 日獲美國高等教育認可審議會（CHEA）認可，是亞太地區目前唯一獲 CHEA 認可的認證組織。2017 年系所評鑑不再強制後，學校可在自我評鑑與第三方認證之間選擇，專業認證因此成為系所品保的重要選項。</p>
+</div>
+
+</section>
+
+<section class="s page cont">
+<h2 class="ct"><span class="no">⋯</span>二、評鑑與品保<small>（續）</small></h2>
+<h3>1. 全國層級：學生在外部品保中的位置，各國怎麼做？</h3>
+<div class="nations">
+  <div class="nat nat-tw">
+    <div class="nat-h"><span class="flag">臺灣 ★</span><span class="rl ev">評估者</span></div>
+    <h4>受邀晤談</h4>
+    <ul>
+      <li>校務評鑑：實地訪評設「學生晤談時段」。</li>
+      <li>系所品保認可：安排學生／畢業生代表座談。</li>
+      <li>受邀學生多由校方挑選；<b>未見學生擔任外部評鑑委員</b>。</li>
+    </ul>
+  </div>
+  <div class="nat">
+    <div class="nat-h"><span class="flag">澳洲</span><span class="rl pt">諮詢</span></div>
+    <h4>常設學生諮詢管道</h4>
+    <ul>
+      <li>TEQSA 2017 年設學生專家諮詢小組，由學生組織代表組成。</li>
+      <li>2026 年成立學生諮詢小組，<b>公開徵求民選代表以外的在學生</b>。</li>
+      <li>大學端透過 QILT 學生經驗調查回饋。</li>
+    </ul>
+  </div>
+  <div class="nat">
+    <div class="nat-h"><span class="flag">歐洲</span><span class="rl pa">參與者</span></div>
+    <h4>學生進入評鑑小組</h4>
+    <ul>
+      <li>ESG（2015）第 2.4 項：外部品保的專家小組<b>須包含學生成員</b>。</li>
+      <li>學生與學者、業界共同參與評鑑判斷。</li>
+    </ul>
+  </div>
+</div>
+<div class="nat-arrow" aria-hidden="true"><span>評估者：提供資訊</span><i></i><span>參與者：共同判斷</span></div>
+<div class="note" style="margin-top:12px">為什麼臺灣較保守？池俊吉（2023）指出，亞洲文化常把學生視為「學習者」甚至「門徒」，對學生成熟度有疑慮；晤談讓學生提供經驗，但<b>詮釋與認定權仍在評鑑委員手中</b>。</div>
+</section>
+
+<section class="s page cont">
+<h2 class="ct"><span class="no">⋯</span>二、評鑑與品保<small>（續）</small></h2>
+<h3>2. 校內層級：夥伴與評估者並存的落差</h3>
+<p>《大學法》第 5 條與《大學評鑑辦法》都沒有規定學生在校內自評中的角色，結果取決於各校意願。值得注意的是，兩校的<b>評鑑指導委員會都沒有學生</b>，差別出現在工作小組這一層：</p>
+<div class="grid2">
+  <div class="mini"><h4>臺大：夥伴＋評估者</h4>
+    <ul>
+      <li>114 年度校務評鑑設<b>四個自評工作小組</b>，每組各有學生代表 1 名，由學生會與研究生協會共同推派（夥伴）。</li>
+      <li>評鑑指導委員會由 4 位校內一級主管與 4 位校外委員組成，校長任主任委員，沒有學生。</li>
+      <li>第一工作小組會議中，學生代表建議實地訪評的學生座談增列學生會與研究生協會代表，經會議決議採納。</li>
+      <li>自評報告初稿完成後辦理說明會，向全校教職員生公開蒐集意見。</li>
+      <li>實地訪評安排評鑑委員與學生分組座談（評估者）。</li>
+    </ul></div>
+  <div class="mini"><h4>臺師大：評估者＋間接參與</h4>
+    <ul>
+      <li>《自我評鑑辦法》第 3 條：指導委員會由校內主管與校外學者組成，校外委員占五分之三以上；條文未納入學生，參與者只列教師與行政人員。</li>
+      <li>111 年學術單位評鑑的實地訪評，設學生與畢業系友晤談，一對一或團體進行（評估者）。</li>
+      <li>該辦法經校務會議通過，學生代表可在審議時表示意見（間接的參與者）。</li>
+      <li>各工作小組名單須登入校內專區才能查閱，公開資訊有限。</li>
+    </ul></div>
+</div>
+<div class="key"><b class="kl">講者重點</b><span>同一部《大學法》，臺大讓學生進工作小組，臺師大只讓學生受訪——法規沒寫清楚角色，就只能看各校善意。</span></div>
+</section>
+
+<section class="s page" id="p2-3">
+<h2><span class="no">三</span>校外的高教治理管道</h2>
+<div class="scroll"><table>
+<thead><tr><th style="width:22%">管道</th><th>學生能做什麼</th><th style="width:22%">框架角色</th></tr></thead>
+<tbody>
+<tr><th>立法院公聽會</th><td>以學生會或跨校學生團體代表身分發言，意見進入立法紀錄；2025 年 12 月 8 日《大學法》公聽會有二十多所大學學生會代表出席。</td><td>全國層級・體制外遊說</td></tr>
+<tr><th>教育部政策座談</th><td>在政策研議階段提出意見，例如 2025 年 8 月學生團體帶著「學生版」草案與教育部座談。</td><td>全國層級・諮詢</td></tr>
+<tr><th>私立學校退場審議會</th><td>除全國性學生團體推薦的學生代表委員外，審議特定學校專案輔導或停招停辦時，另增聘該校學生 2 人擔任委員。</td><td>全國層級・<b>參與者</b><small>屬退場治理，而非一般品保</small></td></tr>
+</tbody></table></div>
+</section>
+
+<!-- ================= 參 ================= -->
+<section class="page cover" id="p3">
+  <div class="cover-no">參</div>
+  <h2 class="cover-title">以 Naylor 等人的框架評析臺灣</h2>
+  <ol class="agenda"><li>一、臺灣學生參與治理與品保的現況定位</li><li>二、理論對話與制度診斷</li><li>三、總結：兩國品保結構中的學生位置</li></ol>
+</section>
+
+<section class="s page" id="p3-1">
+<h2><span class="no">一</span>臺灣學生參與治理與品保的現況定位</h2>
+<div class="scroll"><table>
+<caption>表 5　把臺灣放進「兩層級 × 四角色」架構</caption>
+<thead><tr><th style="width:13%">治理層級</th><th>1. 評估者</th><th>2. 參與者</th><th>3. 夥伴</th><th>4. 變革推動者</th></tr></thead>
+<tbody>
+<tr><th>全國高教治理</th><td class="cell-ok">校務與系所評鑑的學生晤談；學生作為資訊來源</td><td class="cell-pt">僅退場審議會設學生委員；品保機構未設學生評鑑委員</td><td class="cell-pt">教育部座談、立法院公聽會遊說（體制外施壓，嚴格說僅為準夥伴）</td><td class="cell-no">尚無主導全國品保議程的制度機制</td></tr>
+<tr><th>大學校內治理</th><td class="cell-ok">期末教學評量、校內自評訪評的學生座談（如臺師大）</td><td class="cell-ok">校務會議代表 ≥ 1/10（建議 1/8）及第 33 條會議出席</td><td class="cell-pt">如臺大將學生代表納入校務自評工作小組（非強制保障）</td><td class="cell-no">校內品保與發展方向仍由行政與教授主導</td></tr>
+</tbody></table></div>
+<div class="legend"><span><span class="st ok">綠</span> 已有制度</span><span><span class="st pt">黃</span> 部分或零星</span><span><span class="st no">粉</span> 尚未出現</span></div>
+<div class="note" style="margin-top:14px">臺灣的現況與 Naylor 等人對澳洲的診斷高度相似：<b>校內治理已有法定「參與者」地位，全國層級大致停留在「評估者」</b>，「夥伴」以上僅見零星個案。</div>
+</section>
+
+<section class="s page" id="p3-2">
+<h2><span class="no">二</span>理論對話與制度診斷</h2>
+<div class="ana"><h4>1. 法制合規不等於「角色清晰」</h4>
+<p><span class="lnk">對應</span>澳洲 TEQSA 條文使學生參與成為合規義務，卻未界定角色與權利。</p>
+<p>《大學法》雖保障校務會議十分之一席次，近年修法卻多聚焦八分之一或五分之一的數字角力。依「角色清晰」主張，若沒有同步確立獨立提案權、資料提前揭露、教師代表優先由未兼主管者擔任等配套，且第 33 條仍以正面表列限縮會議範圍，提高比例也難免讓少數學生「被淹沒」（Lizzio &amp; Wilson, 2009），淪為類似澳洲的形式合規。</p></div>
+<div class="ana"><h4>2. 同法異制與東亞文化門檻</h4>
+<p><span class="lnk">對應</span>國家層級學生角色不明；學生「不夠成熟」的反方論點。</p>
+<p>臺大（夥伴）與臺師大（評估者）的自評落差，說明法規未界定角色時只能仰賴各校善意；外部評鑑沒有學生委員，也反映東亞的「門徒文化」（池俊吉，2023）與「學生不夠成熟」的預設（Zuo &amp; Ratsoy, 1999）。對照 ESG（2015），臺灣可優先納入具實務或研究經驗的研究生，擔任外部品保委員或觀察員。</p></div>
+</section>
+
+<section class="s page cont">
+<h2 class="ct"><span class="no">⋯</span>二、理論對話與制度診斷<small>（續）</small></h2>
+<div class="ana"><h4>3. 誰能代表學生？社交網絡壟斷與沉默</h4>
+<p><span class="lnk">對應</span>學生代表與社交網絡高度相關；組織外學生不知如何參與。</p>
+<p>臺灣學生代表多來自學生會，易受特定社交圈壟斷（Brooks et al., 2015），也曾面臨無人參選；甚至有校長以「學生可直接寫信給校長」回應（馮靖惠，2025），實際上是把集體治理退化成顧客式的單向申訴。部分修法與校務實踐已嘗試納入日夜間學制代表與研究生協會，學生團體也倡議修正第 33 條授權學生會自訂性別保障名額（許維庭，2026）；但進修部、在職專班與國際生等群體，仍缺乏制度化的代表設計。</p></div>
+<div class="ana"><h4>4. 從「顧客對立」轉向「同僚集體責任」</h4>
+<p><span class="lnk">對應</span>以尊重、互惠與集體責任緩解權力抗拒。</p>
+<p>面對校方對學生「短期流動性」的疑慮（吳柏軒，2022），若只把學生當短期客體，反而強化顧客式疏離（Planas et al., 2013）。建議透過組織規程建立學生代表的「職務說明書」，明定職權邊界與培訓交接，並借鏡澳洲 TEQSA（2026）公開徵求非民選在校生的做法，以集體責任兼顧公平與品質。</p></div>
+</section>
+
+<!-- ================= 肆 ================= -->
+<section class="s page" id="p3-3">
+<h2><span class="no">三</span>總結：兩國品保結構中的學生位置</h2>
+<div class="struct">
+  <div class="col"><h4>澳洲</h4>
+    <div class="tier sys"><span class="tt">部長與高等教育標準小組（HESP）</span>訂定門檻標準</div>
+    <div class="down">▼ 標準</div>
+    <div class="tier sys"><span class="tt">TEQSA 全國監管機構（2012 年起）</span>註冊、認證與風險監管；前身 AUQA（2000–2011）採五年稽核
+      <span class="stu">學生：受訪 <span class="rl ev">評估者</span>；學生專家諮詢小組（2017）、學生諮詢小組（2026） <span class="rl pt">諮詢</span></span></div>
+    <div class="tier sys"><span class="tt">QILT 全國調查</span>學生填問卷 <span class="rl ev">評估者</span>，結果公開供選校</div>
+    <div class="down">▼ 合規要求：學生應有機會參與審議與決策</div>
+    <div class="tier ins"><span class="tt">校務理事會、學術委員會</span>
+      <span class="stu">學生：一年期代表，多由學生會會長兼任；學術委員會席次少、易被淹沒 <span class="rl pa">參與者</span></span></div>
+  </div>
+  <div class="col col-tw"><h4>臺灣 ★</h4>
+    <div class="tier sys"><span class="tt">教育部</span>委託評鑑、補助自主品保、退場與整併
+      <span class="stu">學生：退場審議會設學生委員 <span class="rl pa">參與者</span>（非品保）</span></div>
+    <div class="down">▼ 委託</div>
+    <div class="tier sys"><span class="tt">高教評鑑中心</span>校務評鑑（認可制）、自辦品保認定、委託品保認可
+      <span class="stu">學生：實地訪評晤談 <span class="rl ev">評估者</span>；未見學生擔任評鑑委員</span></div>
+    <div class="tier sys"><span class="tt">學生團體</span>公聽會、座談等體制外遊說 <span class="rl pt">諮詢</span></div>
+    <div class="down">▼ 法定要求：《大學法》第 15、33 條</div>
+    <div class="tier ins"><span class="tt">校務會議、各級會議、校內自評</span>
+      <span class="stu">學生：校務會議 ≥ 1/10（教育部建議 1/8） <span class="rl pa">參與者</span>；自評指導委員會無學生，臺大工作小組有學生代表 <span class="rl pt">夥伴</span></span></div>
+  </div>
+</div>
+<div class="note" style="margin-top:10px"><b>相同</b>：校內有法定席位、全國層級多是評估者，都只規定「有席位」。<b>相異</b>：澳洲品保機構已有常設學生諮詢管道；臺灣仍以晤談為主。<b>下一步</b>：回到人——誰不在會議室裡？</div>
+</section>
+
+<section class="s page" id="p4">
+<h2><span class="no">肆</span>個人省思</h2>
+<div class="refl">
+<p>閱讀文本並對照臺灣高教治理，最深刻的反思是「有席位不等於有角色」。過去校園民主的討論常落入比例迷思，彷彿校務會議代表達到十分之一或八分之一便能落實發聲；然而，比例只是入場券，代表能否獨立提案、掌握完整資訊並被視為同僚，才決定其是形式上的「參與者」，還是實質的「夥伴」。</p>
+<p>更值得批判的是代表性背後的結構盲區。當體制習慣以「學習者與門徒」框架學生，連具專業能力的研究生都常停留在填問卷的「評估者」位置，而最受經濟與生計壓迫的弱勢學生，更因缺乏時間與社會資本而被排除在外。因此，檢視大學治理與品保制度時，除了關注學生代表有多少席次，教育行政更應追問：「哪些學生沒有出現在會議室裡？已經在場的代表，又能在多大程度上反映不同背景學生的經驗與需求？」</p>
+</div>
+</section>
+
+<!-- ================= 伍 ================= -->
+<section class="s page" id="p5">
+<h2><span class="no">伍</span>問題討論</h2>
+<div class="q"><div class="n">1</div><div>
+  <p>若《大學法》將校務會議學生代表提高至八分之一，依 Naylor 等人的框架，臺灣如何從「參與者」走向「夥伴」？除了比例之外，還需要哪些「角色清晰」的配套？</p>
+  <p class="hint">可思考：獨立提案權、資料提前揭露、議事培訓與交接、第 33 條的正面表列。</p>
+</div></div>
+<div class="q"><div class="n">2</div><div>
+  <p>您認為高教評鑑中心是否應比照 ESG，讓學生擔任外部評鑑委員？原因是什麼？在亞洲「學生是學習者」的文化下，學生參與的正當性與專業性如何兼顧？</p>
+  <p class="hint">可思考：學生委員的遴選與培訓、是否有表決權、研究生與大學部學生是否區分；澳洲 TEQSA 的諮詢小組模式。</p>
+</div></div>
+<div class="q"><div class="n">3</div><div>
+  <p>當學生背景愈來愈多元，現有的學生代表能反映哪些學生的觀點？除了透過學生代表反映意見，大學還可以提供哪些管道，讓進修部、在職專班與國際學生等不同群體的意見，進入校務治理與品質保證的討論？</p>
+  <p class="hint">可思考：分眾席次、性別保障名額、公開徵求非民選學生、匿名回饋與審議式工作坊。</p>
+</div></div>
+</section>
+
+<!-- ================= 參考文獻 ================= -->
+<section class="s page refs" id="ref">
+<h2>參考文獻</h2>
+<h3 style="margin-top:14px">導讀文章</h3>
+<p>Naylor, R., Dollinger, M., Mahat, M., &amp; Khawaja, M. (2021). Students as customers versus as active agents: Conceptualising the student role in governance and quality assurance. <i>Higher Education Research &amp; Development, 40</i>(5), 1026–1039.</p>
+<h3>參考文獻</h3>
+<p>ENQA, ESU, EUA, &amp; EURASHE. (2015). <i>Standards and guidelines for quality assurance in the European Higher Education Area (ESG)</i>. https://www.enqa.eu/esg-standards-and-guidelines-for-quality-assurance-in-the-european-higher-education-area/</p>
+<p>Tertiary Education Quality and Standards Agency. (2026). <i>Student Advisory Panel</i>. https://teqsa.gov.au/students/student-advisory-panel</p>
+<p class="zh">大學法（2015 年 12 月 30 日修正公布）。全國法規資料庫。https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=H0030001</p>
+<p class="zh">大學評鑑辦法（2016 年 11 月 7 日修正發布）。全國法規資料庫。https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=H0030042</p>
+<p class="zh">教育部私立高級中等以上學校退場審議會組織及運作辦法（2025 年 9 月 24 日修正發布）。教育部主管法規查詢系統。https://edu.law.moe.gov.tw/LawContent.aspx?id=GL002177</p>
+<p class="zh">池俊吉（2023）。高等教育內外部品質保證的學生參與探析。<i>評鑑雙月刊，106</i>，10–13。</p>
+<p class="zh">財團法人高等教育評鑑中心基金會（2022）。<i>第三週期大學校院校務評鑑實施計畫（112–114 年）</i>。https://www.heeact.edu.tw/media/19386/%E7%AC%AC%E4%B8%89%E9%80%B1%E6%9C%9F%E5%A4%A7%E5%AD%B8%E6%A0%A1%E9%99%A2%E6%A0%A1%E5%8B%99%E8%A9%95%E9%91%91%E5%AF%A6%E6%96%BD%E8%A8%88%E7%95%AB.pdf</p>
+<p class="zh">財團法人高等教育評鑑中心基金會（2023）。<i>大專校院委託辦理品質保證認可實施計畫</i>。https://www.heeact.edu.tw/1151/1196/1497/1354/16055/</p>
+<p class="zh">國立臺灣大學（2024）。<i>114 年度校務評鑑自我評鑑作業實施計畫</i>。https://www.aca.ntu.edu.tw/WebUPD/aca/evaluation1/114%E5%B9%B4%E5%BA%A6%E6%A0%A1%E5%8B%99%E8%A9%95%E9%91%91%E8%87%AA%E6%88%91%E8%A9%95%E9%91%91%E4%BD%9C%E6%A5%AD%E5%AF%A6%E6%96%BD%E8%A8%88%E7%95%AB.pdf</p>
+<p class="zh">國立臺灣師範大學（2022）。<i>111 年學術單位評鑑訪評委員工作手冊</i>。https://www.acad.ntnu.edu.tw/uploads/asset/data/661ba5cb33c9b39e940ef868/%E6%9C%AC%E6%A0%A1%E8%A8%AA%E8%A9%95%E5%A7%94%E5%93%A1%E5%B7%A5%E4%BD%9C%E6%89%8B%E5%86%8A_%E6%96%87%E5%AD%97%E7%89%88.pdf</p>
+<p class="zh">國立臺灣師範大學（2024）。<i>國立臺灣師範大學自我評鑑辦法</i>。https://www.acad.ntnu.edu.tw/zh_tw/dsp/2page4/2page401</p>
+<p class="zh">吳柏軒（2022）。大學法擬增校務會議學生代表 國立大學協會籲暫緩等評估報告。<i>自由時報</i>。https://news.ltn.com.tw/news/life/breakingnews/3936249</p>
+<p class="zh">沈育如（2026）。校務會議學生代表 臺學聯籲提高比例。<i>國語日報</i>。https://www.mdnkids.com/content.asp?Link_String_=249B00000NNPIEI</p>
+<p class="zh">許維庭（2026）。學生團體：學生會選學代 應納性別保障名額。<i>中央社</i>。https://cna.com.tw/news/aipl/202611300040.aspx</p>
+<p class="zh">馮靖惠（2025）。大學法修法校務會議學生代表提升至 1/4？校長：應落實民主非民粹。<i>聯合報</i>。https://udn.com/news/story/6928/9188998</p>
+<p class="zh">蔡一愷、陳估熊（2022）。校方對於學生權的擴張瑟瑟發抖，《大學法》修正條文仍有四大困境待解。<i>關鍵評論網</i>。https://www.thenewslens.com/article/167378</p>
+</section>
+
+</main>
+<footer><svg class="pal bob d3" viewBox="0 0 140 172" aria-hidden="true"><ellipse cx="70" cy="164" rx="40" ry="6" fill="rgba(122,74,50,.14)"/><ellipse cx="24" cy="112" rx="9" ry="25" transform="rotate(16 24 112)" fill="#6B819B"/><ellipse cx="116" cy="100" rx="9" ry="25" transform="rotate(-40 116 100)" fill="#6B819B"/><ellipse cx="70" cy="98" rx="44" ry="61" fill="#7E95B0"/><ellipse cx="70" cy="112" rx="30" ry="44" fill="#fff"/><ellipse cx="70" cy="62" rx="28" ry="22" fill="#fff"/><circle cx="60" cy="58" r="4.2" fill="#4A3A32"/><circle cx="80" cy="58" r="4.2" fill="#4A3A32"/><path d="M63 66 L77 66 L70 75 Z" fill="#F4A142"/><ellipse cx="51" cy="68" rx="6.5" ry="4" fill="#FF8FA3" opacity=".75"/><ellipse cx="89" cy="68" rx="6.5" ry="4" fill="#FF8FA3" opacity=".75"/><rect x="30" y="80" width="80" height="15" rx="7.5" fill="#E8775A"/><ellipse cx="56" cy="158" rx="13" ry="6" fill="#F4A142"/><ellipse cx="84" cy="158" rx="13" ry="6" fill="#F4A142"/></svg>僅供課程導讀使用<br>本網站為課程產出，著作權為沛萱Mindy 所有｜請勿翻印與複製，引用請註明出處。</footer>
+<script>
+{
+  const links=[...document.querySelectorAll('.sn a')];
+  const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+  const nav=document.querySelector('.sn .in');
+  const onScroll=()=>{
+    const y=window.scrollY+110;let cur=0;
+    secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top+window.scrollY<=y)cur=i;});
+    links.forEach((a,i)=>a.classList.toggle('on',i===cur));
+    const a=links[cur];
+    if(a.offsetLeft<nav.scrollLeft||a.offsetLeft+a.offsetWidth>nav.scrollLeft+nav.clientWidth)nav.scrollLeft=a.offsetLeft-16;
+  };
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+}
+</script>
+
+<div class="pager" aria-label="翻頁"><button type="button" class="projbtn" id="projBtn" aria-pressed="false" title="快捷鍵 P">投影模式</button><button type="button" id="pgUp" aria-label="上一頁">▲</button><span class="ind" id="pgInd">1／1</span><button type="button" id="pgDn" aria-label="下一頁">▼</button></div>
+<script>
+{
+  const pages=[document.querySelector('header.top'),...document.querySelectorAll('.page')];
+  const N=pages.length;
+  pages.forEach((p,i)=>{
+    if(i===0)return;
+    const f=document.createElement('div');f.className='pg-foot';
+    f.innerHTML='<span class="pg-n">第 '+(i+1)+'／'+N+' 頁</span>'+(i<N-1?'<span class="pg-next">往下滑繼續 ↓</span>':'<span>全文結束 ♥</span>');
+    p.appendChild(f);
+  });
+  const ind=document.getElementById('pgInd');
+  const cur=()=>{let c=0;const y=window.innerHeight*0.35;pages.forEach((p,i)=>{if(p.getBoundingClientRect().top<=y)c=i;});return c;};
+  const go=d=>{const i=Math.max(0,Math.min(N-1,cur()+d));pages[i].scrollIntoView({behavior:'smooth',block:'start'});};
+  document.getElementById('pgUp').addEventListener('click',()=>go(-1));
+  document.getElementById('pgDn').addEventListener('click',()=>go(1));
+  document.addEventListener('keydown',e=>{
+    if(e.target.closest&&e.target.closest('input,textarea,summary'))return;
+    if(['PageDown','ArrowRight'].includes(e.key)){e.preventDefault();go(1);}
+    if(['PageUp','ArrowLeft'].includes(e.key)){e.preventDefault();go(-1);}
+  });
+  const upd=()=>{ind.textContent=(cur()+1)+'／'+N;};
+  window.addEventListener('scroll',upd,{passive:true});upd();
+}
+</script>
+
+<script>
+{
+  const mm=document.querySelector('.mm');
+  if(mm){
+    const svg=mm.querySelector('svg.mm-lines');
+    const draw=()=>{
+      const root=mm.querySelector('.mm-root');
+      if(getComputedStyle(root).gridColumnStart==='1'){svg.innerHTML='';return;}
+      const b=mm.getBoundingClientRect(),r=root.getBoundingClientRect();
+      const cx=r.left+r.width/2-b.left,cy=r.top+r.height/2-b.top;
+      let s='';
+      mm.querySelectorAll('.mm-b').forEach(n=>{
+        const q=n.getBoundingClientRect();
+        const x=n.classList.contains('l')?q.right-b.left:q.left-b.left;
+        const y=q.top+q.height/2-b.top;
+        s+='<path d="M'+x+' '+y+' C'+((x+cx)/2)+' '+y+' '+((x+cx)/2)+' '+cy+' '+cx+' '+cy+'" fill="none" stroke="#E8775A" stroke-width="3" stroke-dasharray="7 6" opacity=".55"/>';
+      });
+      svg.innerHTML=s;
+    };
+    const ro=new ResizeObserver(draw);ro.observe(mm);
+    window.addEventListener('load',draw);draw();
+  }
+}
+</script>
+
+<script>
+{
+  const btn=document.getElementById('projBtn');
+  const set=on=>{
+    document.body.classList.toggle('proj',on);
+    document.documentElement.classList.toggle('projroot',on);
+    btn.setAttribute('aria-pressed',on?'true':'false');
+    btn.textContent=on?'一般模式':'投影模式';
+    try{localStorage.setItem('naylorProj',on?'1':'0');}catch(e){}
+    window.dispatchEvent(new Event('resize'));
+  };
+  let init=false;try{init=localStorage.getItem('naylorProj')==='1';}catch(e){}
+  if(init)set(true);
+  btn.addEventListener('click',()=>set(!document.body.classList.contains('proj')));
+  document.addEventListener('keydown',e=>{if((e.key==='p'||e.key==='P')&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!(e.target.closest&&e.target.closest('input,textarea')))set(!document.body.classList.contains('proj'));});
+}
+</script>
+<script>
+/* 直接開啟本頁時（不是從入口進來），在最上方顯示回入口連結 */
+if(self===top){const d=document.createElement('div');d.style.cssText='position:relative;z-index:5;background:#fff04d;border-bottom:3px solid #1f3fae;padding:8px 14px;font-size:16px;line-height:1.5';d.innerHTML='<a href="index.html" style="color:#1f3fae;font-weight:700;text-decoration:none">← 回入口</a>';document.body.prepend(d)}
+</script>
+</body>
+</html>

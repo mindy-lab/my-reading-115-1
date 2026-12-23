@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>博士生該會什麼，指導教授該教什麼？</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --oat:#F7F0E3; --card:#FFFCF5; --line:#DED2BD; --ink:#403831; --pine:#334B3F;
+  --sage:#A8B89C; --sage-l:#E6EDDF; --sage-xl:#F1F5EC; --clay:#C57256; --clay-l:#F6E3DA; --honey:#EBCB79; --honey-l:#FBF1D2;
+  --muted:#7A6F63;
+  --round:"Huninn","jf open 粉圓","PingFang TC","Microsoft JhengHei",sans-serif;
+  --text:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --fs:17px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;font-family:var(--text);font-size:var(--fs);line-height:1.85;color:var(--ink);
+  background-color:var(--oat);
+  background-image:radial-gradient(rgba(64,56,49,.07) 1px,transparent 1.2px),radial-gradient(rgba(64,56,49,.035) 1px,transparent 1.2px);
+  background-size:22px 22px,37px 37px;background-position:0 0,11px 17px}
+/* soft colour blobs (decor) */
+.blob{position:fixed;border-radius:50%;filter:blur(40px);opacity:.35;z-index:0;pointer-events:none}
+.b1{width:340px;height:340px;background:var(--sage);top:-80px;right:-60px}
+.b2{width:260px;height:260px;background:var(--honey);bottom:6%;left:-90px;opacity:.25}
+.b3{width:220px;height:220px;background:var(--clay);top:45%;right:-110px;opacity:.15}
+
+.layout{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:30px 28px 60px}
+
+/* ---------- index ---------- */
+nav.idx{position:sticky;top:18px;align-self:start;max-height:calc(100vh - 36px);overflow:auto;padding:14px 12px 16px;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 2px 0 rgba(64,56,49,.05),0 8px 18px -12px rgba(64,56,49,.25)}
+.idx h2{font-family:var(--round);font-size:1rem;color:var(--pine);margin:0 0 8px 4px}
+.search{display:flex;gap:6px;margin-bottom:12px}
+.search input{flex:1;min-width:0;border:1px solid var(--line);border-radius:999px;padding:6px 11px;font:inherit;font-size:.8rem;background:#fff;color:var(--ink)}
+.search button{border:0;border-radius:999px;background:var(--pine);color:#fff;font-size:.78rem;padding:0 11px;cursor:pointer;font-family:var(--text)}
+.search-msg{font-size:.72rem;color:var(--muted);margin:-6px 4px 8px;min-height:1em}
+.idx ol{list-style:none;margin:0;padding:0}
+.idx li a{display:flex;gap:8px;align-items:baseline;padding:5px 8px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:.82rem;line-height:1.45}
+.idx li a span{font-family:var(--round);color:var(--sage);min-width:1.6em;font-size:.78rem}
+.idx li a:hover{background:var(--sage-xl)}
+.idx li a.on{background:var(--sage-l);color:var(--pine);font-weight:700}
+.idx li a.on span{color:var(--pine)}
+.idx .grp{font-size:.7rem;color:var(--muted);margin:10px 8px 2px;letter-spacing:.08em}
+
+/* ---------- pages ---------- */
+main{min-width:0}
+.page{scroll-margin-top:40px;position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:44px 46px 54px;margin:46px 0 30px;min-height:86vh;
+  box-shadow:0 1px 0 rgba(64,56,49,.05),0 14px 28px -18px rgba(64,56,49,.35)}
+.page:first-child{margin-top:8px}
+.tab{position:absolute;top:-30px;left:34px;height:30px;padding:0 18px;white-space:nowrap;max-width:calc(100% - 60px);overflow:hidden;text-overflow:ellipsis;border-radius:12px 12px 0 0;background:var(--sage);color:#fff;font-family:var(--round);font-size:.86rem;line-height:30px;letter-spacing:.04em}
+.tab.clay{background:var(--clay)}.tab.honey{background:#D5AF55}.tab.pine{background:var(--pine)}
+.corner{position:absolute;top:0;right:0;width:84px;height:84px;border-top-right-radius:20px;pointer-events:none;
+  background-image:linear-gradient(rgba(168,184,156,.35) 1px,transparent 1px),linear-gradient(90deg,rgba(168,184,156,.35) 1px,transparent 1px);background-size:12px 12px;
+  -webkit-mask-image:linear-gradient(225deg,#000 30%,transparent 70%);mask-image:linear-gradient(225deg,#000 30%,transparent 70%)}
+.pno{position:absolute;right:26px;bottom:16px;font-family:var(--round);font-size:.8rem;color:var(--muted)}
+.next{position:absolute;left:46px;bottom:16px;font-size:.78rem;color:var(--muted)}
+.next b{color:var(--pine);font-weight:500}
+
+h1,h2,h3{font-family:var(--round);color:var(--pine);font-weight:400;line-height:1.45}
+h1{font-size:2.05rem;margin:6px 0 18px}
+h2.sec{font-size:1.45rem;margin:0 0 18px}
+h3{font-size:1.12rem;margin:26px 0 10px}
+.hl{background:linear-gradient(transparent 62%,rgba(235,203,121,.7) 62%,rgba(235,203,121,.7) 88%,transparent 88%);padding:0 2px;border-radius:2px}
+p{margin:0 0 14px;text-align:justify}
+b,strong{color:var(--pine)}
+.lead{font-size:1.05rem}
+ol.num{margin:6px 0 16px;padding-left:1.5em}
+ol.num li{margin-bottom:10px;padding-left:4px}
+ol.num li::marker{font-family:var(--round);color:var(--clay)}
+ul.dot{margin:4px 0 14px;padding-left:1.3em}
+ul.dot li{margin-bottom:6px}
+ul.dot li::marker{color:var(--sage)}
+.small{font-size:.86rem;color:var(--muted)}
+.cite{font-size:.86em;color:var(--muted)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:26px;align-items:start}
+.hero .art{position:relative;padding:12px;border-radius:18px;background-color:var(--sage-xl);
+  background-image:linear-gradient(rgba(168,184,156,.35) 1px,transparent 1px),linear-gradient(90deg,rgba(168,184,156,.35) 1px,transparent 1px);background-size:14px 14px}
+.kicker{font-family:var(--round);color:var(--clay);font-size:.95rem;letter-spacing:.06em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.chip{font-size:.8rem;padding:3px 12px;border-radius:999px;background:var(--sage-l);color:var(--pine)}
+.chip.c{background:var(--clay-l);color:#8E4B36}.chip.h{background:var(--honey-l);color:#7A5B12}
+
+/* cards */
+.note{position:relative;background:var(--honey-l);border-radius:6px 16px 16px 16px;padding:16px 20px 14px;margin:18px 0;box-shadow:0 8px 16px -12px rgba(120,90,20,.5)}
+.note::before{content:"";position:absolute;top:-9px;left:24px;width:74px;height:18px;background:rgba(168,184,156,.6);transform:rotate(-3deg);border-radius:2px}
+.note .lab{font-family:var(--round);color:#8A6A1C;font-size:.85rem;margin-bottom:4px;display:block}
+.supp{background:var(--sage-xl);border:1.5px dashed var(--sage);border-radius:16px;padding:14px 20px 8px;margin:20px 0}
+.supp .lab{display:inline-block;font-family:var(--round);font-size:.82rem;background:var(--sage);color:#fff;border-radius:999px;padding:1px 12px;margin-bottom:8px}
+.supp ul{margin:0 0 8px;padding-left:1.2em}.supp li{margin-bottom:5px;font-size:.93rem}
+.method{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin:12px 0}
+.method h4{margin:0 0 4px;font-family:var(--round);font-weight:400;color:var(--clay);font-size:1rem}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+
+/* comparison */
+.cmp{border:1px solid var(--line);border-radius:18px;padding:16px 16px 14px;margin:18px 0;background:#fff}
+.cmp-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.cmp-head h3{margin:0;font-size:1.08rem}
+.shared{font-size:.82rem;background:var(--honey-l);color:#7A5B12;border-radius:999px;padding:2px 12px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch}
+.side{border-radius:14px;padding:12px 16px 8px}
+.side.s{background:var(--sage-l)}.side.t{background:var(--clay-l)}
+.who{display:inline-block;font-family:var(--round);font-size:.82rem;border-radius:999px;padding:1px 11px;margin-bottom:6px;color:#fff}
+.s .who{background:#7F946F}.t .who{background:var(--clay)}
+.side ul{margin:0;padding-left:1.2em}.side li{margin-bottom:6px;font-size:.95rem}
+.conseq{margin-top:12px;font-size:.92rem;background:var(--oat);border-left:4px solid var(--honey);border-radius:0 10px 10px 0;padding:8px 14px}
+.conseq em{font-style:normal;font-family:var(--round);color:#8A6A1C;font-size:.82rem;display:block}
+.stat{display:flex;align-items:baseline;gap:10px}
+.stat .n{font-family:var(--round);font-size:2.2rem;line-height:1.1}
+.s .n{color:#5F7550}.t .n{color:#A4533B}
+
+/* tables */
+.tw{overflow-x:auto;margin:14px 0 18px;border-radius:14px;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:.88rem;background:#fff}
+th,td{padding:9px 12px;border-bottom:1px solid #EDE5D6;vertical-align:top;text-align:left}
+th{background:var(--sage-l);color:var(--pine);font-weight:700;font-size:.84rem;white-space:nowrap}
+tbody tr:nth-child(even) td{background:#FCF8F0}
+td.k{font-weight:700;color:var(--pine);white-space:nowrap}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.flag td{background:var(--clay-l)!important}
+caption{caption-side:top;text-align:left;padding:10px 12px;font-family:var(--round);color:var(--pine);font-size:.95rem;background:var(--card)}
+
+/* original figures */
+figure{margin:18px 0;padding:14px;background:#fff;border:1px solid var(--line);border-radius:16px}
+figure img{width:100%;height:auto;display:block;border-radius:8px}
+figcaption{font-size:.84rem;color:var(--muted);margin-top:8px}
+.figtag{display:inline-block;font-family:var(--round);font-size:.78rem;background:var(--pine);color:#fff;border-radius:999px;padding:0 10px;margin-right:6px}
+/* stacked bar */
+.sbar{margin:6px 0 4px}
+.sb-row{display:grid;grid-template-columns:118px 1fr;gap:10px;align-items:center;margin:7px 0}
+.sb-row .l{font-size:.84rem;text-align:right}
+.sb{display:flex;height:26px;border-radius:8px;overflow:hidden}
+.sb i{font-style:normal;font-size:.72rem;display:flex;align-items:center;justify-content:center;color:#fff;min-width:0}
+.c1{background:#D6DECF;color:#4D5A44!important}.c2{background:#B9C8AD;color:#3D4A35!important}.c3{background:#97A88A}.c4{background:#C98B6F}.c5{background:#A4533B}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:.78rem;margin:8px 0 0 128px}
+.legend span{display:inline-flex;gap:5px;align-items:center}.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+
+
+/* redrawn rank figures */
+.rkfig{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.rkfig h4{font-family:var(--round);font-weight:400;color:var(--pine);font-size:.95rem;margin:0 0 8px}
+.rk{display:grid;grid-template-columns:150px 1fr;gap:8px;align-items:center;margin:3px 0}
+.rl{font-size:.78rem;text-align:right;line-height:1.3}
+.rb{display:flex;flex-direction:column;gap:2px}
+.rb i{display:block;height:7px;border-radius:0 4px 4px 0;min-width:2px}
+.bs{background:#7F946F}.bt{background:var(--clay)}
+.rkfig.one{grid-template-columns:1fr;max-width:640px;margin:0 auto}
+.rkfig.one .rb i{height:9px}
+.rleg{display:flex;gap:16px;font-size:.8rem;margin:10px 0 0}
+.rleg span{display:inline-flex;align-items:center;gap:6px}.rleg i{width:14px;height:8px;border-radius:2px;display:inline-block}
+body.proj .rl{font-size:.74rem}
+@media (max-width:860px){.rkfig{grid-template-columns:1fr}.rk{grid-template-columns:118px 1fr}}
+
+tr.top3 td{background:var(--honey-l)!important}
+body.proj tr.top3 td{background:#F3DFA6!important}
+.capnote{display:block;font-family:var(--text);font-size:.78rem;color:var(--muted);margin-top:2px}
+.up{color:var(--clay);font-weight:700}
+.rl.top{font-weight:700;color:var(--pine)}
+.tg{display:inline-block;font-size:.66rem;line-height:1.5;border-radius:4px;padding:0 4px;margin-right:3px;color:#fff;font-weight:700;vertical-align:1px}
+.tg.s{background:#7F946F}.tg.t{background:var(--clay)}
+/* questions & reflection */
+.q{display:grid;grid-template-columns:52px 1fr;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:14px 0}
+.q .qn{font-family:var(--round);font-size:1.5rem;color:var(--clay);line-height:1}
+.q .tag{display:inline-block;font-size:.76rem;border-radius:999px;padding:0 9px;margin-bottom:4px;background:var(--sage-l);color:var(--pine)}
+.journal{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 26px;line-height:2.05;
+  background-image:repeating-linear-gradient(transparent 0 calc(2.05em - 1px),rgba(168,184,156,.35) calc(2.05em - 1px) 2.05em);background-position:0 18px}
+.journal p{text-indent:2em}
+.refs p{padding-left:2.2em;text-indent:-2.2em;font-size:.9rem;line-height:1.7;margin-bottom:9px;text-align:left;word-break:break-word}
+.refs h3{font-size:1rem;margin-top:18px}
+
+/* animals */
+.critter{display:block}
+.sway{animation:sway 4.5s ease-in-out infinite;transform-origin:50% 95%}
+@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+.trans{display:flex;align-items:center;gap:14px;margin:10px 0 18px}
+.trans .line{flex:1;height:0;border-top:2px dashed var(--line)}
+.trans svg{width:72px;height:auto;flex:none}
+.peek{position:absolute;right:30px;bottom:44px;width:96px}
+.tape{position:absolute;width:86px;height:20px;background:rgba(235,203,121,.55);top:-10px;right:90px;transform:rotate(4deg);border-radius:2px}
+footer{position:relative;text-align:center;padding:10px 0 20px;color:var(--muted);font-size:.85rem}
+footer svg{width:120px}
+
+mark.hit{background:var(--honey);color:var(--ink);border-radius:3px;padding:0 1px}
+mark.hit.cur{background:var(--clay);color:#fff}
+
+/* projection toggle */
+.ctrl{position:fixed;top:14px;right:16px;z-index:20;display:flex;gap:8px}
+.ctrl button{border:1px solid var(--line);background:var(--card);color:var(--pine);border-radius:999px;padding:7px 14px;font-family:var(--round);font-size:.9rem;cursor:pointer;box-shadow:0 6px 14px -10px rgba(64,56,49,.6)}
+.ctrl button[aria-pressed="true"]{background:var(--pine);color:#fff;border-color:var(--pine)}
+.pgnav{display:none}
+body.proj .pgnav{display:inline-flex}
+
+/* ---------- projection mode ---------- */
+body.proj{--fs:20px;background-image:none;background-color:#F4EDDF}
+body.proj .blob,body.proj .corner,body.proj .tape,body.proj .hero .art,body.proj .trans svg,body.proj .peek,body.proj footer svg{display:none}
+body.proj .hero{grid-template-columns:1fr}
+body.proj .ctrl{top:auto;bottom:14px}
+body.proj .page{min-height:calc(100vh - 40px);box-shadow:none;border-width:2px}
+body.proj th{background:var(--pine);color:#fff}
+body.proj td{border-bottom-color:#D8CCB6}
+body.proj tbody tr:nth-child(even) td{background:#EFE5D1}
+body.proj tr.flag td{background:#EFC9B9!important}
+body.proj .tw{border-color:#BFB197}
+body.proj .supp{background:#E4EBDB}
+body.proj .side.s{background:#D9E3CF}
+body.proj .side.t{background:#F0D2C4}
+body.proj table{font-size:.86rem}
+
+@media (max-width:860px){
+  .layout{padding:14px 12px 40px}
+  nav.idx{position:static;max-height:none;margin:0 0 18px}
+  nav.idx.inhero{box-shadow:none;background:var(--sage-xl)}
+  main{order:3}
+  .idx ol{display:flex;flex-wrap:wrap;gap:4px}
+  .idx li a{padding:3px 10px;border:1px solid var(--line);border-radius:999px;font-size:.78rem}
+  .idx .grp{width:100%;margin:6px 4px 0}
+  .page{padding:34px 18px 52px;min-height:auto;margin-top:40px}
+  .hero{grid-template-columns:1fr}.hero .art{max-width:150px;margin:0 auto}
+  .pair,.grid2{grid-template-columns:1fr}
+  .next{left:18px}
+  h1{font-size:1.6rem}
+  .peek{display:none}
+  .sb-row{grid-template-columns:92px 1fr}.legend{margin-left:0}
+  .trans svg{width:52px}
+  .ctrl{top:auto;bottom:12px;right:12px}
+}
+@media (prefers-reduced-motion:reduce){.sway{animation:none}html{scroll-behavior:auto}}
+@media print{.ctrl,nav.idx,.blob{display:none}.layout{grid-template-columns:1fr}.page{break-inside:avoid-page;min-height:auto}}
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <!-- rabbit with notebook -->
+  <symbol id="rabbit" viewBox="0 0 140 170">
+   <ellipse cx="52" cy="36" rx="11" ry="32" fill="#EFE6D8" stroke="#8C7D6C" stroke-width="2" transform="rotate(-10 52 36)"/>
+   <ellipse cx="52" cy="38" rx="5" ry="22" fill="#EBC9BE" transform="rotate(-10 52 38)"/>
+   <ellipse cx="86" cy="34" rx="11" ry="32" fill="#EFE6D8" stroke="#8C7D6C" stroke-width="2" transform="rotate(12 86 34)"/>
+   <ellipse cx="86" cy="36" rx="5" ry="22" fill="#EBC9BE" transform="rotate(12 86 36)"/>
+   <ellipse cx="70" cy="132" rx="42" ry="34" fill="#EFE6D8" stroke="#8C7D6C" stroke-width="2"/>
+   <circle cx="70" cy="80" r="32" fill="#EFE6D8" stroke="#8C7D6C" stroke-width="2"/>
+   <circle cx="58" cy="78" r="3.2" fill="#403831"/><circle cx="82" cy="78" r="3.2" fill="#403831"/>
+   <circle cx="51" cy="88" r="5" fill="#EBC9BE" opacity=".8"/><circle cx="89" cy="88" r="5" fill="#EBC9BE" opacity=".8"/>
+   <path d="M66 87 q4 4 8 0" stroke="#8C7D6C" stroke-width="2" fill="none" stroke-linecap="round"/>
+   <rect x="44" y="104" width="52" height="42" rx="5" fill="#A8B89C" stroke="#5F7550" stroke-width="2" transform="rotate(-6 70 125)"/>
+   <rect x="52" y="113" width="30" height="5" rx="2" fill="#FFFCF5" transform="rotate(-6 70 125)"/>
+   <rect x="52" y="122" width="22" height="4" rx="2" fill="#FFFCF5" opacity=".8" transform="rotate(-6 70 125)"/>
+   <ellipse cx="46" cy="124" rx="9" ry="7" fill="#EFE6D8" stroke="#8C7D6C" stroke-width="2"/>
+   <ellipse cx="94" cy="120" rx="9" ry="7" fill="#EFE6D8" stroke="#8C7D6C" stroke-width="2"/>
+  </symbol>
+  <!-- squirrel with pencil -->
+  <symbol id="squirrel" viewBox="0 0 150 150">
+   <path d="M98 128 C140 120 146 70 120 48 C104 34 84 44 92 62 C100 78 122 74 118 96 C114 112 100 116 96 124Z" fill="#D8B796" stroke="#8C6D52" stroke-width="2"/>
+   <ellipse cx="70" cy="110" rx="30" ry="28" fill="#D8B796" stroke="#8C6D52" stroke-width="2"/>
+   <ellipse cx="70" cy="114" rx="16" ry="16" fill="#F3E6D3"/>
+   <circle cx="66" cy="68" r="24" fill="#D8B796" stroke="#8C6D52" stroke-width="2"/>
+   <path d="M50 52 l-4 -16 l14 10z" fill="#D8B796" stroke="#8C6D52" stroke-width="2" stroke-linejoin="round"/>
+   <path d="M76 48 l8 -14 l4 16z" fill="#D8B796" stroke="#8C6D52" stroke-width="2" stroke-linejoin="round"/>
+   <circle cx="58" cy="66" r="3" fill="#403831"/><circle cx="76" cy="66" r="3" fill="#403831"/>
+   <circle cx="54" cy="75" r="4" fill="#E7B6A4" opacity=".8"/><circle cx="80" cy="75" r="4" fill="#E7B6A4" opacity=".8"/>
+   <path d="M64 75 q3 3 6 0" stroke="#8C6D52" stroke-width="2" fill="none" stroke-linecap="round"/>
+   <g transform="rotate(-38 60 104)"><rect x="34" y="99" width="56" height="9" rx="2" fill="#EBCB79" stroke="#8C6D52" stroke-width="1.6"/><path d="M90 99 l12 4.5 l-12 4.5z" fill="#F3E6D3" stroke="#8C6D52" stroke-width="1.6"/><path d="M98 101.5 l4 2 l-4 2z" fill="#403831"/><rect x="30" y="99" width="6" height="9" fill="#C57256"/></g>
+   <ellipse cx="56" cy="104" rx="7" ry="6" fill="#D8B796" stroke="#8C6D52" stroke-width="2"/>
+   <ellipse cx="80" cy="98" rx="7" ry="6" fill="#D8B796" stroke="#8C6D52" stroke-width="2"/>
+  </symbol>
+  <!-- dormouse peeking from book -->
+  <symbol id="dormouse" viewBox="0 0 160 110">
+   <circle cx="58" cy="30" r="15" fill="#C9BFB3" stroke="#7E7266" stroke-width="2"/><circle cx="58" cy="30" r="8" fill="#E7CFC6"/>
+   <circle cx="102" cy="30" r="15" fill="#C9BFB3" stroke="#7E7266" stroke-width="2"/><circle cx="102" cy="30" r="8" fill="#E7CFC6"/>
+   <ellipse cx="80" cy="62" rx="34" ry="28" fill="#C9BFB3" stroke="#7E7266" stroke-width="2"/>
+   <circle cx="69" cy="58" r="3.4" fill="#403831"/><circle cx="91" cy="58" r="3.4" fill="#403831"/>
+   <circle cx="80" cy="66" r="3" fill="#B48A80"/>
+   <circle cx="62" cy="67" r="4.5" fill="#E7CFC6" opacity=".9"/><circle cx="98" cy="67" r="4.5" fill="#E7CFC6" opacity=".9"/>
+   <path d="M8 76 Q44 66 80 78 Q116 66 152 76 L152 106 Q116 96 80 108 Q44 96 8 106Z" fill="#FFFCF5" stroke="#8C7D6C" stroke-width="2"/>
+   <path d="M80 78 L80 108" stroke="#8C7D6C" stroke-width="2"/>
+   <path d="M20 86 Q48 79 72 86 M20 94 Q48 87 72 94 M88 86 Q112 79 140 86 M88 94 Q112 87 140 94" stroke="#DED2BD" stroke-width="2" fill="none"/>
+   <ellipse cx="62" cy="77" rx="8" ry="5" fill="#C9BFB3" stroke="#7E7266" stroke-width="2"/>
+   <ellipse cx="98" cy="77" rx="8" ry="5" fill="#C9BFB3" stroke="#7E7266" stroke-width="2"/>
+  </symbol>
+  <symbol id="leaf" viewBox="0 0 40 24"><path d="M2 12 C12 0 30 0 38 12 C30 24 12 24 2 12Z" fill="#A8B89C"/><path d="M4 12 H34" stroke="#7F946F" stroke-width="1.4"/></symbol>
+  <symbol id="acorn" viewBox="0 0 30 36"><path d="M5 14 h20 v4 c0 10-6 16-10 16 s-10-6-10-16z" fill="#D8B796" stroke="#8C6D52" stroke-width="1.6"/><path d="M3 14 c0-7 6-10 12-10 s12 3 12 10z" fill="#9C7A5A" stroke="#8C6D52" stroke-width="1.6"/><path d="M15 4 v-3" stroke="#8C6D52" stroke-width="2" stroke-linecap="round"/></symbol>
+ </defs>
+</svg>
+
+<div class="ctrl">
+  <button class="pgnav" id="prevPg" title="上一頁">▲ 上一頁</button>
+  <button class="pgnav" id="nextPg" title="下一頁">▼ 下一頁</button>
+  <button id="projBtn" aria-pressed="false">投影模式</button>
+</div>
+
+<div class="layout">
+
+
+<main id="main">
+
+<!-- 1 -->
+<section class="page" id="p-home" data-grp="文章導讀" data-short="導讀主題">
+  <div class="tab">文章導讀</div><div class="corner"></div><div class="tape"></div>
+  <div class="hero">
+    <div>
+      <div class="kicker">Cardilini, Risely, &amp; Richardson（2022）</div>
+      <h1>博士生該會什麼，<span class="hl">指導教授該教什麼</span>？<br>從博士生與指導教授的期待落差談起</h1>
+      <p class="lead">本文為一篇量化實證研究，作者以澳洲迪肯大學（Deakin University）理學院與健康學院的博士生及指導教授為調查對象，透過線上問卷比較雙方對三個面向的期待，包括<b>博士生入學時應具備的特質（attributes）</b>、<b>畢業時應達成的成果（outcomes）</b>，以及<b>指導教授應提供與承擔的指導責任</b>；研究也進一步檢視博士生對<b>指導品質的評價</b>，與其<b>心理福祉</b>及<b>從事學術職涯的意願</b>有何關聯。</p>
+      <p>作者將 166 份問卷進行分析，發現師生在部分項目上的期待有落差。當雙方對「博士生應該自己做到哪一步」和「指導教授應該在哪些時候提供協助」有不同理解，就可能產生誤解或衝突，也可能讓博士生對獲得的指導感到不滿。</p>
+      <div class="chips"><span class="chip">入學特質</span><span class="chip">畢業成果</span><span class="chip">指導責任</span><span class="chip c">心理福祉</span><span class="chip h">學術職涯意願</span></div>
+    </div>
+    <div class="art"><svg class="critter sway" viewBox="0 0 140 170" role="img" aria-label="抱著筆記本的小兔"><use href="#rabbit"/></svg>
+      <svg viewBox="0 0 40 24" style="position:absolute;width:38px;left:8px;bottom:12px" aria-hidden="true"><use href="#leaf"/></svg>
+      <svg viewBox="0 0 30 36" style="position:absolute;width:22px;right:12px;bottom:10px" aria-hidden="true"><use href="#acorn"/></svg></div>
+  </div>
+  <div class="note"><span class="lab">作者的建議</span>師生應在<b>修業初期釐清彼此的期待</b>、<b>共同訂定可達成的目標</b>，由指導教授<b>更主動地協助博士生培養獨立研究與合作的能力</b>，並在整個修業期間<b>持續對話，定期檢視溝通方式</b>。</div>
+</section>
+
+<!-- 2 -->
+<section class="page" id="p-q" data-grp="文章導讀" data-short="一、問題意識">
+  <div class="tab">文章導讀</div><div class="corner"></div>
+  <h2 class="sec">一、問題意識：博士生與指導教授的期待在哪裡出現落差？</h2>
+  <p>Cardilini 等人（2022）從博士生的指導經驗、學位完成情形與心理健康談起，進一步思考指導教授與系所在博士生修業過程中的角色及其能提供的支持，因為師生雙方即使都希望學生順利完成學位，對於應達成的成果和教授應提供的協助，仍可能有不同期待。</p>
+  <ol class="num">
+    <li><b>高流失率與心理危機：</b>在澳洲，20% 博士生對所獲指導不滿意，估計 20%～35% 中途退出博士班；另有研究指出超過 30% 博士生面臨罹患或發展出常見精神疾患的風險。這些問題牽涉學生的心理健康與職涯發展，也可能造成研究產出的損失。</li>
+    <li><b>從學生歸因轉向指導責任：</b>過往研究已證明，指導教授的投入與院系支持和博士生的研究產出、學位完成率及心理健康高度相關。因此，如何透過培訓提升教授的指導能力，以及透過教練輔導幫助博士生調整思考與行動方式、因應研究過程中的困難，逐漸受到重視。</li>
+    <li><b>既有研究缺口：</b>既有培訓雖強調師生須明確溝通彼此期待，但究竟在哪些具體期待上相符或存在落差，以及如何有效處理，學界仍缺乏量化的實證研究。Cardilini 等人預設兩個可能出現落差的面向——<b>修業成果的優先順序</b>應是量化成果（論文篇數、經費、獎項）還是質性成果（批判思考、學科知識、寫作能力）；<b>指導教授的責任範圍</b>中，在培養完成學位與未來職涯所需的能力時，哪些方面需要教授主動提供指導，哪些可以由學生自主發展。</li>
+  </ol>
+  <div class="supp"><span class="lab">簡報補充</span><ul>
+    <li>引言中的統計皆為作者轉引：澳洲 20% 不滿意指導、20%～35% 中輟出自 McGagh et al.（2016）與 Jiranek（2010）；逾 30% 有精神疾患風險出自 Levecque et al.（2017）與 Peluso et al.（2011）。</li>
+  </ul></div>
+  <div class="next">下一頁 ▸ <b>研究方法與設計</b></div><div class="pno"></div>
+</section>
+
+<!-- 3 -->
+<section class="page" id="p-m" data-grp="文章導讀" data-short="研究方法與設計">
+  <div class="tab">文章導讀</div><div class="corner"></div>
+  <h2 class="sec">研究方法與設計</h2>
+  <div class="grid2">
+    <div class="method"><h4>樣本與資料來源</h4>澳洲迪肯大學理學院與健康學院。博士生組 114 人（在學 92 人、畢業兩年內 21 人、中途退出 1 人），指導教授組 52 人，問卷完成率為 77%。</div>
+    <div class="method"><h4>效度檢定</h4>表面效度由校內同事審閱，內容效度由高等學位課程協調人（HDR）檢核。</div>
+  </div>
+  <div class="method"><h4>問卷設計</h4>採研究者自編問卷，博士生與指導教授兩版題目對等、立場不同。<b>排序題</b>包括（1）入學時最重要的 5 項特質、（2）畢業時最重要的 5 項成果、（3）教授最該負責指導的 3 項特質。其餘題項包括（4）各特質實際獲得／提供的指導程度（無／被要求才給／認為需要時主動給／把握每個機會）、（5）指導品質（五點量表）、（6）心理福祉（僅博士生填答），以及（7）從事學術職涯的意願（僅博士生填答）。</div>
+  <h3>主要檢定</h3>
+  <ul class="dot">
+    <li><b>排序題｜師生重視的事情，順序像不像？</b>以剩餘名次的平均值填補未排序選項，標準化後，以 Kendall 等級相關係數（τ）檢視兩組平均排序的一致程度。</li>
+    <li><b>指導程度｜哪一組比較常回報有主動指導？</b>將四個選項合併為被動（0，無／被要求才給）與主動（1，認為需要時主動給／把握每個機會）指導兩類，以填答者身分為唯一預測變項，使用二項分布的廣義線性模型（GLM），比較師生回報差異。</li>
+    <li><b>指導品質｜覺得指導較好的學生，也有不同的修業感受嗎？</b>以五點量表詢問指導品質、修讀經驗及五個特定面向（與指導教授的關係、研究環境、研究進度、個人期待、指導教授的期待）對心理福祉造成的負面影響，以及從事學術職涯意願的可能性；並以 Kendall 等級相關檢視指導品質分別與心理福祉、學術職涯意願的關聯。</li>
+  </ul>
+  <div class="tw"><table>
+    <caption>原文表 1｜受訪者資料</caption>
+    <thead><tr><th>組別</th><th>身分</th><th class="num">人數</th><th>性別 女／男（未註明）</th><th>年齡（範圍）</th></tr></thead>
+    <tbody>
+      <tr><td class="k">博士生</td><td>在學博士生</td><td class="num">92</td><td>55／35（1）</td><td>32 ± 8（22–65）</td></tr>
+      <tr><td class="k">博士生</td><td>畢業兩年內</td><td class="num">21</td><td>10／11</td><td>28 ± 10（27–61）</td></tr>
+      <tr><td class="k">博士生</td><td>中途退出</td><td class="num">1</td><td>1</td><td>—</td></tr>
+      <tr><td class="k">指導教授</td><td>—</td><td class="num">52</td><td>27／25</td><td>46 ± 9（31–66）</td></tr>
+    </tbody></table></div>
+  <div class="supp"><span class="lab">簡報補充｜方法提醒</span><ul>
+    <li>表 1 在學博士生的性別合計為 91 人（非 92 人）；畢業生年齡「平均 28、範圍 27–61」也不合理，原表可能誤植。</li>
+    <li>師生並非配對樣本，只能比較兩組平均，無法證明同一對師生之間的落差；資料為同一時間的自陳問卷，無法推論因果。</li>
+  </ul></div>
+  <div class="next">下一頁 ▸ <b>二、三大期待落差</b></div><div class="pno"></div>
+</section>
+
+<!-- 4 -->
+<section class="page" id="p-gap" data-grp="文章導讀" data-short="二、三大期待落差">
+  <div class="tab">文章導讀</div><div class="corner"></div>
+  <div class="trans"><svg viewBox="0 0 150 150" class="sway" aria-hidden="true"><use href="#squirrel"/></svg><div class="line"></div></div>
+  <h2 class="sec">二、核心診斷：博士生與指導教授的「三大期待落差」</h2>
+  <p>博士生與指導教授對入學特質、畢業成果及指導責任的整體排序呈正相關，但在個別項目的優先順序上仍有差異。</p>
+
+  <div class="cmp">
+    <div class="cmp-head"><h3>入學時應具備的特質（認知起點）</h3><span class="shared">共同重視：研究動機、熱忱與書面表達能力</span></div>
+    <div class="pair">
+      <div class="side s"><span class="who">博士生</span><ul><li>較看重過去的生存指標，依賴優秀的在校成績、口語表達、入學前研究生產力與業界經驗。</li></ul></div>
+      <div class="side t"><span class="who">指導教授</span><ul><li>看重面對未知的能力，不在乎考了幾個 A，尋找的是批判性思考與「無標準答案時容忍挫折」的能力。</li></ul></div>
+    </div>
+    <div class="conseq"><em>造成的衝突與後果</em>學生慣用的行為與獎勵依賴失靈，面對教授「你需要想得更深」等無邊界回饋時，產生強烈挫折感與冒牌者症候群。</div>
+  </div>
+
+  <div class="cmp">
+    <div class="cmp-head"><h3>畢業時應達成的成果（最終目標）</h3><span class="shared">共同重視：學科知識、批判思考與書面表達能力</span></div>
+    <div class="pair">
+      <div class="side s"><span class="who">博士生</span><ul><li>認為畢業前至少要發表 4 篇論文，並極看重獎項與補助。</li></ul></div>
+      <div class="side t"><span class="who">指導教授</span><ul><li>只期望發表 1～2 篇論文，認為獎項和補助並不重要；權重放在學科知識、批判思考與書面溝通。</li></ul></div>
+    </div>
+    <div class="conseq"><em>造成的衝突與後果</em>面對現代嚴苛的學術就業市場（看重論文數），學生追求論文篇數是出於生存本能；教授以過去成功經驗衡量學生，在利益與時代的認知產生衝突。</div>
+  </div>
+
+  <div class="cmp">
+    <div class="cmp-head"><h3>指導教授應承擔的責任（過程）</h3><span class="shared">共同重視：協助學生發展書面表達、批判思考與學科知識</span></div>
+    <div class="pair">
+      <div class="side s"><span class="who">博士生</span><ul><li>把<b>書面表達</b>排在首位。</li><li>期待教授協助他們發展學術研究獨立性、維持動機及培養團隊合作等能力。</li></ul></div>
+      <div class="side t"><span class="who">指導教授</span><ul><li>把<b>批判思考</b>排在首位。</li><li>將上述技能排序在指導責任的最後幾名，認為「刻意不干涉」就是在培養獨立性，將其視為天賦或自學特質。</li></ul></div>
+    </div>
+    <div class="conseq"><em>造成的衝突與後果</em>教授認為的獨立性培養，在學生眼中形同「遺棄」，進而徹底摧毀學生的研究動機。</div>
+  </div>
+
+  <div class="tw"><table>
+    <caption>原文表 2｜師生平均排序的 Kendall 等級相關</caption>
+    <thead><tr><th>比較項目（博士生 vs. 指導教授）</th><th class="num">τ</th><th class="num">p</th></tr></thead>
+    <tbody><tr><td>入學時應具備的特質</td><td class="num">0.660</td><td class="num">&lt; .001</td></tr>
+    <tr><td>畢業時應達成的成果</td><td class="num">0.623</td><td class="num">&lt; .001</td></tr>
+    <tr><td>教授應負責指導的特質</td><td class="num">0.500</td><td class="num">.008</td></tr></tbody></table></div>
+  <figure><div class="rkfig"><div><h4>（A）入學時應具備的特質</h4><div class="rk"><div class="rl top"><span class="tg s">生</span><span class="tg t">師</span>有動機</div><div class="rb"><i class="bs" style="width:100.0%"></i><i class="bt" style="width:90.8%"></i></div></div>
+<div class="rk"><div class="rl top"><span class="tg s">生</span>學業成績優良</div><div class="rb"><i class="bs" style="width:93.1%"></i><i class="bt" style="width:38.0%"></i></div></div>
+<div class="rk"><div class="rl top"><span class="tg s">生</span><span class="tg t">師</span>對領域有熱忱</div><div class="rb"><i class="bs" style="width:73.9%"></i><i class="bt" style="width:46.9%"></i></div></div>
+<div class="rk"><div class="rl top"><span class="tg s">生</span><span class="tg t">師</span>良好的書面表達</div><div class="rb"><i class="bs" style="width:48.2%"></i><i class="bt" style="width:62.0%"></i></div></div>
+<div class="rk"><div class="rl top"><span class="tg s">生</span><span class="tg t">師</span>獨立</div><div class="rb"><i class="bs" style="width:46.5%"></i><i class="bt" style="width:46.5%"></i></div></div>
+<div class="rk"><div class="rl">具備一定學科知識</div><div class="rb"><i class="bs" style="width:45.9%"></i><i class="bt" style="width:34.0%"></i></div></div>
+<div class="rk"><div class="rl top"><span class="tg t">師</span>批判思考</div><div class="rb"><i class="bs" style="width:42.2%"></i><i class="bt" style="width:69.0%"></i></div></div>
+<div class="rk"><div class="rl">曾有論文發表</div><div class="rb"><i class="bs" style="width:39.6%"></i><i class="bt" style="width:12.5%"></i></div></div>
+<div class="rk"><div class="rl">良好的時間管理</div><div class="rb"><i class="bs" style="width:35.6%"></i><i class="bt" style="width:22.8%"></i></div></div>
+<div class="rk"><div class="rl">問題解決</div><div class="rb"><i class="bs" style="width:34.0%"></i><i class="bt" style="width:33.7%"></i></div></div>
+<div class="rk"><div class="rl">業界經驗</div><div class="rb"><i class="bs" style="width:31.4%"></i><i class="bt" style="width:0.0%"></i></div></div>
+<div class="rk"><div class="rl">自信</div><div class="rb"><i class="bs" style="width:29.7%"></i><i class="bt" style="width:7.3%"></i></div></div>
+<div class="rk"><div class="rl">良好的口語表達</div><div class="rb"><i class="bs" style="width:29.4%"></i><i class="bt" style="width:7.3%"></i></div></div>
+<div class="rk"><div class="rl">具備一定領域專業技術</div><div class="rb"><i class="bs" style="width:27.1%"></i><i class="bt" style="width:22.1%"></i></div></div>
+<div class="rk"><div class="rl">專案管理能力</div><div class="rb"><i class="bs" style="width:24.8%"></i><i class="bt" style="width:5.0%"></i></div></div>
+<div class="rk"><div class="rl">展現團隊合作</div><div class="rb"><i class="bs" style="width:21.8%"></i><i class="bt" style="width:0.0%"></i></div></div>
+<div class="rk"><div class="rl">自我反思能力</div><div class="rb"><i class="bs" style="width:17.5%"></i><i class="bt" style="width:9.9%"></i></div></div>
+<div class="rk"><div class="rl">曾獲獎項</div><div class="rb"><i class="bs" style="width:13.5%"></i><i class="bt" style="width:0.0%"></i></div></div>
+<div class="rk"><div class="rl">文化適配</div><div class="rb"><i class="bs" style="width:8.9%"></i><i class="bt" style="width:0.0%"></i></div></div>
+<div class="rk"><div class="rl">了解科學倫理</div><div class="rb"><i class="bs" style="width:3.3%"></i><i class="bt" style="width:3.3%"></i></div></div>
+<div class="rk"><div class="rl">其他</div><div class="rb"><i class="bs" style="width:0.0%"></i><i class="bt" style="width:5.3%"></i></div></div>
+</div><div><h4>（B）畢業時應達成的成果</h4><div class="rk"><div class="rl top"><span class="tg s">生</span>至少發表 4 篇論文</div><div class="rb"><i class="bs" style="width:100.0%"></i><i class="bt" style="width:5.1%"></i></div></div>
+<div class="rk"><div class="rl top"><span class="tg s">生</span><span class="tg t">師</span>高度的學科知識</div><div class="rb"><i class="bs" style="width:98.0%"></i><i class="bt" style="width:98.6%"></i></div></div>
+<div class="rk"><div class="rl top"><span class="tg s">生</span><span class="tg t">師</span>批判思考</div><div class="rb"><i class="bs" style="width:71.1%"></i><i class="bt" style="width:85.1%"></i></div></div>
+<div class="rk"><div class="rl top"><span class="tg s">生</span><span class="tg t">師</span>良好的書面表達</div><div class="rb"><i class="bs" style="width:64.3%"></i><i class="bt" style="width:76.9%"></i></div></div>
+<div class="rk"><div class="rl top"><span class="tg s">生</span><span class="tg t">師</span>至少發表 2 篇論文</div><div class="rb"><i class="bs" style="width:59.7%"></i><i class="bt" style="width:83.4%"></i></div></div>
+<div class="rk"><div class="rl">自信</div><div class="rb"><i class="bs" style="width:57.1%"></i><i class="bt" style="width:31.1%"></i></div></div>
+<div class="rk"><div class="rl">專案管理能力</div><div class="rb"><i class="bs" style="width:55.7%"></i><i class="bt" style="width:48.3%"></i></div></div>
+<div class="rk"><div class="rl">高度的領域專業技術</div><div class="rb"><i class="bs" style="width:50.9%"></i><i class="bt" style="width:42.6%"></i></div></div>
+<div class="rk"><div class="rl">獲得獎項／經費</div><div class="rb"><i class="bs" style="width:47.1%"></i><i class="bt" style="width:4.9%"></i></div></div>
+<div class="rk"><div class="rl">問題解決</div><div class="rb"><i class="bs" style="width:41.1%"></i><i class="bt" style="width:48.6%"></i></div></div>
+<div class="rk"><div class="rl top"><span class="tg t">師</span>獨立</div><div class="rb"><i class="bs" style="width:38.9%"></i><i class="bt" style="width:53.7%"></i></div></div>
+<div class="rk"><div class="rl">團隊與合作能力</div><div class="rb"><i class="bs" style="width:35.1%"></i><i class="bt" style="width:24.0%"></i></div></div>
+<div class="rk"><div class="rl">業界經驗</div><div class="rb"><i class="bs" style="width:21.7%"></i><i class="bt" style="width:5.7%"></i></div></div>
+<div class="rk"><div class="rl">良好的時間管理</div><div class="rb"><i class="bs" style="width:17.4%"></i><i class="bt" style="width:27.7%"></i></div></div>
+<div class="rk"><div class="rl">至少發表 1 篇論文</div><div class="rb"><i class="bs" style="width:13.4%"></i><i class="bt" style="width:43.1%"></i></div></div>
+<div class="rk"><div class="rl">自我反思能力</div><div class="rb"><i class="bs" style="width:9.1%"></i><i class="bt" style="width:16.3%"></i></div></div>
+<div class="rk"><div class="rl">有動機</div><div class="rb"><i class="bs" style="width:8.0%"></i><i class="bt" style="width:4.0%"></i></div></div>
+<div class="rk"><div class="rl">了解科學倫理</div><div class="rb"><i class="bs" style="width:7.4%"></i><i class="bt" style="width:20.0%"></i></div></div>
+<div class="rk"><div class="rl">對領域有熱忱</div><div class="rb"><i class="bs" style="width:6.6%"></i><i class="bt" style="width:12.9%"></i></div></div>
+<div class="rk"><div class="rl">曾有論文發表</div><div class="rb"><i class="bs" style="width:2.0%"></i><i class="bt" style="width:0.0%"></i></div></div>
+<div class="rk"><div class="rl">學業成績優良</div><div class="rb"><i class="bs" style="width:1.4%"></i><i class="bt" style="width:0.0%"></i></div></div>
+<div class="rk"><div class="rl">其他</div><div class="rb"><i class="bs" style="width:0.0%"></i><i class="bt" style="width:2.0%"></i></div></div>
+<div class="rk"><div class="rl">文化適配</div><div class="rb"><i class="bs" style="width:0.0%"></i><i class="bt" style="width:0.0%"></i></div></div>
+<div class="rk"><div class="rl">曾獲獎項</div><div class="rb"><i class="bs" style="width:0.0%"></i><i class="bt" style="width:0.0%"></i></div></div>
+</div></div><div class="rleg"><span><i class="bs"></i>博士生</span><span><i class="bt"></i>指導教授</span><span><span class="tg s">生</span>博士生前五名</span><span><span class="tg t">師</span>指導教授前五名</span></div><figcaption><span class="figtag">原文圖 1 重繪</span>博士生與指導教授對入學特質（A）與畢業成果（B）的重要性排序。長條愈長代表排序愈前面；長條長度依原圖相對比例重繪，非實際數值。</figcaption></figure>
+  <figure><div class="rkfig one"><div><h4>指導教授最該負責培養哪些特質</h4><div class="rk"><div class="rl">動機</div><div class="rb"><i class="bs" style="width:33.4%"></i><i class="bt" style="width:2.4%"></i></div></div>
+<div class="rk"><div class="rl">書面表達</div><div class="rb"><i class="bs" style="width:100.0%"></i><i class="bt" style="width:70.9%"></i></div></div>
+<div class="rk"><div class="rl">團隊與合作能力</div><div class="rb"><i class="bs" style="width:31.5%"></i><i class="bt" style="width:6.0%"></i></div></div>
+<div class="rk"><div class="rl"><span class="up">批判思考</span></div><div class="rb"><i class="bs" style="width:66.2%"></i><i class="bt" style="width:91.1%"></i></div></div>
+<div class="rk"><div class="rl">獨立性</div><div class="rb"><i class="bs" style="width:35.1%"></i><i class="bt" style="width:12.2%"></i></div></div>
+<div class="rk"><div class="rl"><span class="up">問題解決</span></div><div class="rb"><i class="bs" style="width:21.1%"></i><i class="bt" style="width:36.7%"></i></div></div>
+<div class="rk"><div class="rl">自信</div><div class="rb"><i class="bs" style="width:30.8%"></i><i class="bt" style="width:18.0%"></i></div></div>
+<div class="rk"><div class="rl">學科知識</div><div class="rb"><i class="bs" style="width:60.1%"></i><i class="bt" style="width:47.4%"></i></div></div>
+<div class="rk"><div class="rl"><span class="up">了解科學倫理</span></div><div class="rb"><i class="bs" style="width:0.0%"></i><i class="bt" style="width:7.6%"></i></div></div>
+<div class="rk"><div class="rl">其他</div><div class="rb"><i class="bs" style="width:5.5%"></i><i class="bt" style="width:0.0%"></i></div></div>
+<div class="rk"><div class="rl">時間管理</div><div class="rb"><i class="bs" style="width:19.0%"></i><i class="bt" style="width:13.8%"></i></div></div>
+<div class="rk"><div class="rl">自我反思</div><div class="rb"><i class="bs" style="width:10.2%"></i><i class="bt" style="width:4.9%"></i></div></div>
+<div class="rk"><div class="rl">領域專業技術</div><div class="rb"><i class="bs" style="width:27.8%"></i><i class="bt" style="width:22.7%"></i></div></div>
+<div class="rk"><div class="rl"><span class="up">口語表達</span></div><div class="rb"><i class="bs" style="width:4.4%"></i><i class="bt" style="width:9.7%"></i></div></div>
+<div class="rk"><div class="rl">專案管理</div><div class="rb"><i class="bs" style="width:36.0%"></i><i class="bt" style="width:32.0%"></i></div></div>
+<div class="rk"><div class="rl">業界經驗</div><div class="rb"><i class="bs" style="width:7.0%"></i><i class="bt" style="width:3.9%"></i></div></div>
+</div></div><div class="rleg"><span><i class="bs"></i>博士生</span><span><i class="bt"></i>指導教授</span></div><figcaption><span class="figtag">原文圖 2 重繪</span>依師生排序差距由大到小排列，長條愈長代表排序愈前面；<span class="up">橘色粗體字</span>表示指導教授排得比博士生高的項目。長條長度依原圖相對比例重繪，非實際數值。</figcaption></figure>
+  <div class="supp"><span class="lab">簡報補充｜方法提醒</span><ul>
+    <li>表 2 的 τ 皆為正且顯著，統計上代表師生整體排序「大致一致」；作者在原文中寫成「顯著差異」，閱讀時宜理解為「整體一致、局部錯位」。</li>
+    <li>「造成的衝突與後果」一欄為導讀者的延伸詮釋，原文未直接測量挫折感、冒牌者症候群或研究動機。</li>
+  </ul></div>
+  <div class="next">下一頁 ▸ <b>三、指導回報差異與心理福祉</b></div><div class="pno"></div>
+</section>
+
+<!-- 5 -->
+<section class="page" id="p-wb" data-grp="文章導讀" data-short="三、指導回報與心理福祉">
+  <div class="tab">文章導讀</div><div class="corner"></div>
+  <h2 class="sec">三、主動指導的回報差異與博士生的心理福祉</h2>
+
+  <h3>1. 指導程度：教授認為給得多，學生感受到的少</h3>
+  <p>綜合各項能力的回答，指導教授回報主動提供指導的比例為 82%，博士生回報獲得主動指導的比例只有 64%。除了領域技術與產業經驗兩項，多數能力都是教授回報的主動指導明顯多於學生。即使是雙方都認定最重要的書面表達、批判思考與學科知識，仍分別有 23%、20% 與 29% 的博士生表示「沒有得到指導，或要主動詢問才有」；指導教授回報同樣情形的比例只有 2%、0% 與 12%。</p>
+  <div class="pair">
+    <div class="side s"><span class="who">博士生</span><div class="stat"><span class="n">64%</span><span>回報獲得主動指導</span></div><div class="small">書面表達／批判思考／學科知識「沒有或要問才有」：23%／20%／29%</div></div>
+    <div class="side t"><span class="who">指導教授</span><div class="stat"><span class="n">82%</span><span>回報主動提供指導</span></div><div class="small">同三項「沒有或要問才有」：2%／0%／12%</div></div>
+  </div>
+
+  <h3>2. 指導品質：多數學生滿意，但雙方評價不對稱</h3>
+  <p>72.6% 的博士生認為指導品質「高」或「非常高」，但也有 11.1% 認為「低」或「非常低」。指導教授則沒有人自評指導品質偏低，82% 自評為「高」或「非常高」。</p>
+  <div class="pair">
+    <div class="side s"><span class="who">博士生</span><div class="stat"><span class="n">72.6%</span><span>高或非常高</span></div><div class="small">低或非常低：11.1%</div></div>
+    <div class="side t"><span class="who">指導教授</span><div class="stat"><span class="n">82%</span><span>高或非常高</span></div><div class="small">低或非常低：0%</div></div>
+  </div>
+
+  <h3>3. 心理福祉：壓力主要來自自我期待與研究進度</h3>
+  <p>超過 35% 的博士生表示，博士班經驗明顯損害了整體心理福祉。就個別面向而言，最常被提到的是對自己的期待（54%）與研究進度（53%），其次是研究環境（32%）、指導教授的期待（31%）與師生關係（29%）。換言之，師生關係並不是博士生最主要的壓力來源。</p>
+  <figure>
+    <div class="sbar" role="img" aria-label="原文圖 3 重繪：各面向對心理福祉負面影響的同意程度">
+      <div class="sb-row"><div class="l">整體心理福祉</div><div class="sb"><i class="c1" style="width:21%">21%</i><i class="c2" style="width:28%">28%</i><i class="c3" style="width:16%">16%</i><i class="c4" style="width:19%">19%</i><i class="c5" style="width:15%">15%</i></div></div>
+      <div class="sb-row"><div class="l">個人期待</div><div class="sb"><i class="c1" style="width:10%">10%</i><i class="c2" style="width:19%">19%</i><i class="c3" style="width:17%">17%</i><i class="c4" style="width:33%">33%</i><i class="c5" style="width:21%">21%</i></div></div>
+      <div class="sb-row"><div class="l">研究進度</div><div class="sb"><i class="c1" style="width:14%">14%</i><i class="c2" style="width:15%">15%</i><i class="c3" style="width:18%">18%</i><i class="c4" style="width:35%">35%</i><i class="c5" style="width:18%">18%</i></div></div>
+      <div class="sb-row"><div class="l">研究環境</div><div class="sb"><i class="c1" style="width:28%">28%</i><i class="c2" style="width:25%">25%</i><i class="c3" style="width:15%">15%</i><i class="c4" style="width:21%">21%</i><i class="c5" style="width:11%">11%</i></div></div>
+      <div class="sb-row"><div class="l">指導教授的期待</div><div class="sb"><i class="c1" style="width:26%">26%</i><i class="c2" style="width:21%">21%</i><i class="c3" style="width:22%">22%</i><i class="c4" style="width:22%">22%</i><i class="c5" style="width:9%">9%</i></div></div>
+      <div class="sb-row"><div class="l">與指導教授的關係</div><div class="sb"><i class="c1" style="width:47%">47%</i><i class="c2" style="width:17%">17%</i><i class="c3" style="width:7%">7%</i><i class="c4" style="width:17%">17%</i><i class="c5" style="width:12%">12%</i></div></div>
+    </div>
+    <div class="legend"><span><i class="c1"></i>非常不同意</span><span><i class="c2"></i>不同意</span><span><i class="c3"></i>普通</span><span><i class="c4"></i>同意</span><span><i class="c5"></i>非常同意</span></div>
+    <figcaption><span class="figtag">原文圖 3 重繪</span>博士生是否同意「博士經驗／各面向對心理福祉造成負面影響」。左側淺色為不同意，右側深色為同意。</figcaption>
+  </figure>
+
+  <h3>4. 指導品質與心理福祉、學術職涯意願有關</h3>
+  <p>博士生對指導品質的評價愈低，愈容易覺得修業經驗、師生關係、研究環境、指導教授的期待和對自己的期待等面向皆損害了自己的心理福祉。結果顯示，指導品質與師生關係的關聯最強，其次依序是指導教授的期待、研究環境與個人期待。不過，研究進度雖然有過半學生表示會影響心理福祉，但與指導品質評價之間的關聯並未達到統計顯著。此外，對指導品質評價愈高的博士生，也愈有意願投入學術職涯發展。</p>
+  <div class="tw"><table>
+    <caption>原文表 4｜指導品質評價與心理福祉、學術職涯意願的 Kendall 相關（p 值經 FDR 校正）</caption>
+    <thead><tr><th>與「博士生評價的指導品質」比較</th><th class="num">p</th><th class="num">τ</th></tr></thead>
+    <tbody>
+      <tr><td>修讀經驗影響心理福祉</td><td class="num">&lt; .001</td><td class="num">−0.407</td></tr>
+      <tr><td>師生關係影響心理福祉</td><td class="num">&lt; .001</td><td class="num">−0.509</td></tr>
+      <tr><td>研究環境影響心理福祉</td><td class="num">.003</td><td class="num">−0.251</td></tr>
+      <tr class="flag"><td>研究進度影響心理福祉（未達顯著）</td><td class="num">.068</td><td class="num">−0.148</td></tr>
+      <tr><td>個人期待影響心理福祉</td><td class="num">.028</td><td class="num">−0.183</td></tr>
+      <tr><td>指導教授的期待影響心理福祉</td><td class="num">&lt; .001</td><td class="num">−0.338</td></tr>
+      <tr><td>從事學術研究職涯的可能性</td><td class="num">.026</td><td class="num">0.186</td></tr>
+    </tbody></table></div>
+
+  <div class="tw"><table>
+    <caption>原文表 3｜各項能力的主動指導比例與 GLM 結果（p 值經 FDR 校正）<br><span class="capnote">底色：師生責任排名皆在前三的特質（書面表達、批判思考、學科知識）。† 模型出現完全分離，見下方數據提醒。</span></caption>
+    <thead><tr><th>能力</th><th class="num">主動指導 %<br>（生／師）</th><th class="num">估計值</th><th class="num">標準誤</th><th class="num">z</th><th class="num">p</th><th class="num">責任排名<br>（生／師）</th></tr></thead>
+    <tbody>
+      <tr class="top3"><td>批判思考</td><td class="num">80／100</td><td class="num">18.168</td><td class="num">1520.847</td><td class="num">0.012</td><td class="num">.990†</td><td class="num">2／1</td></tr>
+      <tr class="top3"><td>書面表達</td><td class="num">77／98</td><td class="num">2.707</td><td class="num">1.035</td><td class="num">2.617</td><td class="num">.014</td><td class="num">1／2</td></tr>
+      <tr><td>問題解決</td><td class="num">76／100</td><td class="num">18.431</td><td class="num">1520.847</td><td class="num">0.012</td><td class="num">.990†</td><td class="num">10／4</td></tr>
+      <tr><td>獨立性</td><td class="num">74／96</td><td class="num">2.095</td><td class="num">0.754</td><td class="num">2.777</td><td class="num">.010</td><td class="num">5／9</td></tr>
+      <tr class="top3"><td>學科知識</td><td class="num">71／88</td><td class="num">1.089</td><td class="num">0.483</td><td class="num">2.254</td><td class="num">.033</td><td class="num">3／3</td></tr>
+      <tr><td>動機</td><td class="num">69／90</td><td class="num">1.380</td><td class="num">0.514</td><td class="num">2.682</td><td class="num">.013</td><td class="num">6／15</td></tr>
+      <tr><td>科學倫理</td><td class="num">68／88</td><td class="num">1.194</td><td class="num">0.481</td><td class="num">2.481</td><td class="num">.020</td><td class="num">16／11</td></tr>
+      <tr><td>自信</td><td class="num">66／94</td><td class="num">2.072</td><td class="num">0.629</td><td class="num">3.295</td><td class="num">.002</td><td class="num">8／7</td></tr>
+      <tr><td>口語表達</td><td class="num">63／96</td><td class="num">2.658</td><td class="num">0.748</td><td class="num">3.553</td><td class="num">&lt; .001</td><td class="num">15／10</td></tr>
+      <tr><td>團隊合作</td><td class="num">63／82</td><td class="num">0.996</td><td class="num">0.418</td><td class="num">2.385</td><td class="num">.024</td><td class="num">7／12</td></tr>
+      <tr><td>專案管理</td><td class="num">59／88</td><td class="num">1.609</td><td class="num">0.476</td><td class="num">3.380</td><td class="num">.002</td><td class="num">4／5</td></tr>
+      <tr><td>時間管理</td><td class="num">59／84</td><td class="num">1.291</td><td class="num">0.432</td><td class="num">2.989</td><td class="num">.006</td><td class="num">11／8</td></tr>
+      <tr><td>領域技術</td><td class="num">55／47</td><td class="num">−0.342</td><td class="num">0.345</td><td class="num">−0.991</td><td class="num">.357</td><td class="num">9／6</td></tr>
+      <tr><td>自我反思</td><td class="num">43／69</td><td class="num">1.095</td><td class="num">0.365</td><td class="num">2.998</td><td class="num">.006</td><td class="num">12／13</td></tr>
+      <tr><td>產業經驗</td><td class="num">35／33</td><td class="num">−0.085</td><td class="num">0.365</td><td class="num">−0.233</td><td class="num">.874</td><td class="num">13／14</td></tr>
+    </tbody></table></div>
+  <div class="supp"><span class="lab">簡報補充｜數據提醒</span><ul>
+    <li>原文正文寫「超過 35%」，但圖 3「整體心理福祉」最右兩格（同意 19%＋非常同意 15%）合計為 34%。</li>
+    <li>表 3 中批判思考與問題解決兩項，教授端皆為 100% 主動指導，模型出現「完全分離」（標準誤約 1520），因此落差最大的兩項反而顯示 p = .990，並非沒有差異。</li>
+    <li>「師生關係關聯最強」「研究進度未達顯著」是從表 4 讀出，原文正文只寫整體結論。</li>
+  </ul></div>
+  <div class="next">下一頁 ▸ <b>四、四項建議</b></div><div class="pno"></div>
+</section>
+
+<!-- 6 -->
+<section class="page" id="p-rec" data-grp="文章導讀" data-short="四、四項建議">
+  <div class="tab">文章導讀</div><div class="corner"></div>
+  <h2 class="sec">四、改善博士生指導的四項建議</h2>
+  <ol class="num">
+    <li><b>在修業初期釐清彼此的期待：</b>哪些能力是入學時應具備的基礎，哪些需要在修業期間逐步培養；以批判思考為例，建議指導教授從初期就協助學生發展這項能力。</li>
+    <li><b>共同訂定可達成的修業目標：</b>目標可兼顧論文發表等可量化的成果，以及批判思考、學術寫作等能力的發展。師生可先確認共同努力的方向，再隨研究進展調整目標。</li>
+    <li><b>主動協助學生培養獨立研究與合作能力：</b>指導教授可在學生練習自行做研究決定、與他人合作時，主動提供引導與回饋。這樣的支持有助於學生維持研究動機，並提升對修業經驗的滿意度。</li>
+    <li><b>在修業期間持續溝通，定期檢視溝通方式：</b>師生可共同商定會談頻率與回饋方式，並定期討論目前的安排是否符合雙方需求，以及有哪些地方需要調整。</li>
+  </ol>
+  <div class="note"><span class="lab">一句話帶走</span>師生多數期待大致相符，但在<b>論文篇數</b>與<b>指導多寡</b>上認知不同；解方是把彼此的責任與期待<b>說出口、寫下來、定期檢視</b>。</div>
+  <div class="next">下一頁 ▸ <b>案例：臺灣博士生培育現況</b></div><div class="pno"></div>
+</section>
+
+<!-- 7 -->
+<section class="page" id="p-case" data-grp="臺灣案例" data-short="案例背景">
+  <div class="tab clay">臺灣案例</div><div class="corner"></div>
+  <div class="trans"><svg viewBox="0 0 150 150" class="sway" aria-hidden="true"><use href="#squirrel"/></svg><div class="line"></div><svg viewBox="0 0 40 24" style="width:40px" aria-hidden="true"><use href="#leaf"/></svg></div>
+  <h2 class="sec">案例：臺灣博士生培育與指導關係的核心制度現況</h2>
+  <p>十年前，臺灣博士教育面臨「<b>招不到、留不住、出路窄</b>」的困境，一般讀博需投入五到七年，學術職缺卻持續緊縮，加上社會對博士教育的負面觀感（就業與經濟回報不符期待、學術訓練與產業脫節等），就讀意願隨之下降；2023 年，中研院更將問題歸納為就讀誘因、教研人員待遇與退休所得的「三低」<span class="cite">（立法院法制局，2020；夏一新，2026；教育部，2024）</span>。招生上，多所公立大學出現碩、博士班「註冊率掛零」；至 107 學年度博士班休學率高達 21.9%，顯示每五人就有一人中途離開，主要原因是工作需求與論文撰寫<span class="cite">（教育部統計處，2020）</span>。</p>
+  <p>近年在教育部與國科會博士生獎學金及國際招生政策的帶動下，博士生人數逆勢回升至十年新高<span class="cite">（許敏溶，2026）</span>；監察院追蹤也發現，參與獎學金計畫的博士班學生，休退學率由 15.14% 降至 14.32%，顯示補助可能有助減輕學生負擔<span class="cite">（監察院，2026）</span>。然而，<b>「招得到」不等於「留得住」</b>，現行政策多以經費誘因與擴大招生回應人才斷層，至於影響學生能否完成學位的指導關係，則分散規範於法律、教育部行政規則與各校準則之中。以下依序說明指導關係的法規基礎與博士生獎助政策，並對照國內外博士生心理健康與指導關係的研究。</p>
+  <div class="supp"><span class="lab">簡報補充｜文本未放的數據</span><ul>
+    <li>博士班學生人數自 99 學年度的 34,178 人逐年減少，至 111 學年度約 2.9 萬人<span class="cite">（陳沛璇、張惠翔，2025）</span>。</li>
+    <li>114 學年博士班約 2.9 萬人（29,304 人），創十年新高；博一新生由 112 學年的 5,256 人增至 114 學年的 5,893 人<span class="cite">（許敏溶，2026）</span>。</li>
+    <li>外籍博士生占比十年間由 14.5% 升至 20.8%；本國籍占比由 106 學年的 85.5% 降至 114 學年的 79.2%<span class="cite">（許敏溶，2026）</span>。</li>
+    <li>監察院數據指「113 及 114 學年皆參與該計畫之博士班」，休退學率為 112 學年度 15.14% → 113 學年度 14.32%（休學與退學合計）。</li>
+  </ul></div>
+  <div class="next">下一頁 ▸ <b>一、法規基礎</b></div><div class="pno"></div>
+</section>
+
+<!-- 8 -->
+<section class="page" id="p-law" data-grp="臺灣案例" data-short="一、法規基礎">
+  <div class="tab clay">臺灣案例</div><div class="corner"></div>
+  <h2 class="sec">一、法規基礎：從《學位授予法》到《論文指導教授與研究生互動準則》</h2>
+  <p>博士指導關係可分為三個規範層級：（1）法律層級的《學位授予法》，規定博士生須提出學位論文、經學位考試委員會考試通過始能取得學位，並於第 17 條規範學位論文違反學術倫理的處理；（2）教育部行政規則，包括 2017 年《專科以上學校學術倫理案件處理原則》要求指導教授對學位論文負監督不周之責，以及 2020 年學位論文品保函釋；（3）各校自訂的《論文指導教授與研究生互動準則》，規範選定、更換與終止指導關係的程序。</p>
+  <div class="tw"><table>
+    <thead><tr><th>規範面向</th><th>現行規範與實例</th><th>與文獻議題之連結</th></tr></thead>
+    <tbody>
+      <tr><td class="k">《學位授予法》<br>（法律）</td><td>博士生須提出學位論文並通過學位考試；論文有造假、抄襲等違反學術倫理情事者，依第 17 條處理，並得撤銷學位。</td><td>法律只規範「學位怎麼授予」與「論文出事怎麼辦」，未觸及師生期待與指導責任。</td></tr>
+      <tr><td class="k">教育部行政規則<br>（課責）</td><td>學位論文違反學術倫理時，指導教授應負監督不周之責；2020 年函釋指出，指導教授因須定期與學生會面討論並觀念指導，應負相應責任，系所未妥善處理者影響招生名額（教育部，2020）。</td><td>課責發生在論文出事之後；「定期會面」只規範形式，不保證學生感受到指導（教授自評的主動指導多於學生感受）。</td></tr>
+      <tr><td class="k">互動準則：<br>選定與登記</td><td>臺師大：依系所規定申請。校級準則授權各系、所、學位學程自訂具體作業規定，包含申請期限、繳交同意書格式、指導名額限制及共同指導條件等。</td><td>只登記「由誰指導」，未要求雙方說明期待（對應建議 1）。</td></tr>
+      <tr><td class="k">互動準則：<br>更換指導教授</td><td>臺師大：學生欲變更指導教授或指導教授因故無法再繼續指導時，需填妥書面申請書經系、所、學位學程主管或相關會議核備後自動生效。<br>※部分學校採單方面申請即可解除指導關係，或由系所會議決議，不用教授簽字。</td><td>換人的門檻風險愈高，學生愈難「開口」而選擇沉默；呼應作者提及的既得利益與隱性權力關係。</td></tr>
+      <tr><td class="k">互動準則：<br>終止、協調與救濟</td><td>臺師大：未設協調或申訴的專門程序，授權各系所自訂作業規定——1. 指導教授因故主動終止時，系所收到書面報備須盡量協助學生另覓；2. 學生要求終止時填妥聲明書，無要求原指導教授同意；3. 學生覓不到指導教授，系所須提供必要協助。</td><td>救濟機制著重「關係破裂之後」或重大違規後的處理，而非日常期待落差。</td></tr>
+      <tr><td class="k">互動準則：<br>日常指導內容</td><td>臺師大：未規定指導頻率、指導內容與雙方期待，授權各系所自訂作業規定。</td><td>指導責任範圍與頻率未界定（對應建議 3、4）。</td></tr>
+      <tr><td class="k">學位論文品保</td><td>教育部 2020 年推動：指導教授因須定期與學生會面討論並觀念指導，論文違反學術倫理時應負相應責任，系所未改善者得減招或停招。</td><td>課責發生在論文出事之後；「定期會面」只規定形式。</td></tr>
+    </tbody></table></div>
+  <div class="supp"><span class="lab">簡報補充｜他校規定對照</span><ul>
+    <li><b>臺大</b>（2023 年修正）：更換指導教授須經原指導教授同意，並檢附研究成果使用聲明書、成果發表權協議書與新指導教授同意書；未依規定逕自更換者，學位考試成績不予承認。</li>
+    <li><b>臺大協調機制</b>：列出六種可申請協調會議的情形，包括原指導教授不同意更換、已符合資格卻無法獲同意口試、與指導教授失聯達二個月等；系所須於一個月內作出結果，不服者可提出申訴。另新增指導教授性平事件成立時的終止程序。</li>
+    <li><b>陽明交大</b>（2021 年通過）：完成系所程序後生效，無須經原指導教授同意。</li>
+    <li><b>元智</b>（2026 年通過）：學生簽署切結書後原則上應予同意，系所若拒絕須負舉證責任。</li>
+    <li>可對照提問：臺大換人門檻高但救濟程序完整；臺師大換人門檻低，卻沒有專門的協調機制。</li>
+  </ul></div>
+  <div class="next">下一頁 ▸ <b>二、博士生獎助政策</b></div><div class="pno"></div>
+</section>
+
+<!-- 9 -->
+<section class="page" id="p-fund" data-grp="臺灣案例" data-short="二、獎助政策">
+  <div class="tab clay">臺灣案例</div><div class="corner"></div>
+  <h2 class="sec">二、博士生獎助政策：以經費誘因回應人才斷層</h2>
+  <p>面對博士生減少與高休學率，政府近年以生活津貼作為主要誘因。科技部（現為國科會）自 108 學年推出優秀博士生獎學金，每月 4 萬元、連續 4 年，由科技部與學校共同負擔<span class="cite">（立法院法制局，2020）</span>；113 學年起，國科會與教育部再分別擴大博士生獎學金規模。此外，臺灣博士生同時處於「穩定補助」與「競爭型計畫」的夾縫中<span class="cite">（陳沛璇、張惠翔，2025）</span>，穩定的獎學金能減少兼職干擾、提供心理安全感；競爭型計畫能磨練研究能力，卻也帶來短期成果與發表壓力。獎學金多附有續領條件，例如成績未達標準即停發，在減輕經濟壓力的同時，也帶來「達標」的壓力。然而，兩者關注的都是「<b>經費怎麼給</b>」，較少觸及指導關係與期待溝通。</p>
+  <div class="tw"><table>
+    <thead><tr><th>方案</th><th>主要內容</th><th>與文獻議題之連結</th></tr></thead>
+    <tbody>
+      <tr><td class="k">國科會博士生<br>研究獎學金<br>（NSTC-GRF）</td><td>2023 年 9 月公布，113 學年起名額由 300 名增至 1,000 名：600 名核配各校，400 名依 AI、半導體等重點領域甄選。博一至博三每月 4 萬元，全額由國科會支應。部分學校規定，申請核配名額者，其指導教授須執行國科會計畫。</td><td><b>時間面向：</b>資源集中在入學時的擇優甄選，沒有要求師生在入學後對齊期待。<br><b>權力面向：</b>獎學金資格與指導教授的計畫綁在一起，學生的經濟來源更依附教授。</td></tr>
+      <tr><td class="k">教育部博士生<br>獎學金補助計畫<br>（113–117 學年度）</td><td>教育部每月補助 2 萬元，學校與企業合計配合 2 萬元，每月共 4 萬元；名額由 1,200 名逐年擴大至 3,600 名。學校須提出甄選機制、職涯輔導與畢業流向追蹤，並訂定續領條件與停發情形，例如休學、退學或成績未達標準；學校配合款可另約定與研究或畢業相關的條件。</td><td><b>內容面向：</b>成效以註冊率、畢業流向、產學合作等指標衡量，強化對量化成果的重視。<br><b>心理福祉：</b>續領條件帶來「達標」壓力。</td></tr>
+      <tr><td class="k">競爭型計畫</td><td>博士生常以研究助理身分參與指導教授的計畫，在學位研究與計畫任務之間切換，承受短期成果與發表壓力。</td><td><b>責任面向：</b>學生的經費與工作都來自教授的計畫，學位目標和計畫績效交織在一起，呈現利益與隱性權力關係。</td></tr>
+    </tbody></table></div>
+  <div class="supp"><span class="lab">簡報補充｜獎學金細節</span><ul>
+    <li>教育部作業要點：教育部補助的 2 萬元，學校不得與學生約定附有負擔的支領條件；學校配合款若附條件，須經學生書面同意，且應與專業學習、研究、職涯發展或畢業條件有關。</li>
+    <li>高雄醫學大學：申請國科會與教育部博士生獎學金，須檢附申請前三年發表之論文；國科會核配名額另規定指導教授近四學年內須有國科會計畫。</li>
+    <li>陳沛璇、張惠翔（2025）的建議：補助與競爭應互補，採「固定補助＋績效獎勵」混合模式，並參考日本 SPRING 計畫，將生活費、研究經費與職涯培訓整合為博士生支持體系。</li>
+  </ul></div>
+  <div class="next">下一頁 ▸ <b>三、國內外研究</b></div><div class="pno"></div>
+</section>
+
+<!-- 10 -->
+<section class="page" id="p-res" data-grp="臺灣案例" data-short="三、國內外研究">
+  <div class="tab clay">臺灣案例</div><div class="corner"></div>
+  <h2 class="sec">三、臺灣與國外的博士生心理健康與指導關係研究</h2>
+  <p>臺灣目前缺乏以博士生為對象的全國性心理健康調查。教育部的休學統計列出工作、論文撰寫、育嬰、傷病等原因，但未單獨呈現心理因素，國內也少有聚焦博士生指導關係與心理福祉的實證研究。相較之下，國外已累積以博士生為對象的大樣本與縱貫追蹤證據，整理如下：</p>
+  <div class="tw"><table>
+    <thead><tr><th>研究（地區）</th><th>主要發現</th></tr></thead>
+    <tbody>
+      <tr><td class="k">Levecque et al.（2017）<br><span class="small">比利時｜GHQ-12 心理健康量表</span></td><td>博士生出現心理困擾的風險高於其他高學歷族群。工作與家庭難以兼顧、工作負荷過重、對研究缺乏掌控感，都會提高風險；指導教授若能給予激勵與支持，則能降低風險。</td></tr>
+      <tr><td class="k">Woolston（2019）<br><span class="small">全球｜6,320 名來自不同國家與學科領域的博士生</span></td><td>多數博士生仍熱愛研究、滿意與指導教授的關係，但同時承受工作負荷、職涯不確定、霸凌與騷擾等壓力，36% 曾因讀博引發的焦慮或憂鬱尋求協助，在壓力中依靠個人韌性堅持下去。</td></tr>
+      <tr><td class="k">Bergvall et al.（2024）<br><span class="small">瑞典｜博士生的精神科處方紀錄</span></td><td>讀博前，博士生的心理狀態與碩士畢業者相近；開始讀博後，精神科用藥逐年增加，直到接近畢業才下降。這顯示心理壓力是在修業過程中逐步累積的，不是入學前就存在的個人特質。</td></tr>
+      <tr><td class="k">Slimi et al.（2024）<br><span class="small">突尼西亞｜博士生與指導教授兩方問卷</span></td><td>指導教授的同理心愈高，博士生愈不會懷疑自己的能力（冒牌者症候群愈輕）。性別、婚姻狀況、職業身分與修業階段，也會影響博士生的自我懷疑。</td></tr>
+    </tbody></table></div>
+  <div class="note"><span class="lab">綜合來看</span>國外以博士生為對象的研究有三點共識：第一，<b>讀博本身就伴隨心理風險</b>，且風險隨修業時間累積；第二，<b>指導教授的領導風格與同理心等支持</b>，是影響博士生心理狀態的關鍵因素；第三，多數博士生滿意指導關係，卻仍有相當比例承受心理困擾，顯示<b>「整體滿意」不代表沒有問題</b>。這些發現呼應 Cardilini 等人的結果：博士生最大的壓力來源是自我期待與研究進度，而指導品質與心理福祉密切相關。</div>
+  <div class="supp"><span class="lab">簡報補充｜研究數據</span><ul>
+    <li>Levecque et al.（2017）：3,659 名比利時博士生，約 32% 有罹患常見精神疾患的風險。</li>
+    <li>Woolston（2019）：多數受訪者滿意與指導教授的整體關係，約四分之三滿意自己的研究獨立程度。</li>
+    <li>Bergvall et al.（2024）：至讀博第五年，精神科用藥較讀博前增加約 40%。</li>
+    <li>Slimi et al.（2024）：562 名博士生與 152 名指導教授；同理心與冒牌者症候群的關聯程度不高。</li>
+  </ul></div>
+  <div class="next">下一頁 ▸ <b>評析一、三面向定位</b></div><div class="pno"></div>
+</section>
+
+<!-- 11 -->
+<section class="page" id="p-pos" data-grp="框架評析" data-short="一、三面向定位">
+  <div class="tab pine">以 Cardilini 等人的期待落差框架評析</div><div class="corner"></div>
+  <div class="trans"><svg viewBox="0 0 150 150" class="sway" aria-hidden="true"><use href="#squirrel"/></svg><div class="line"></div><svg viewBox="0 0 30 36" style="width:24px" aria-hidden="true"><use href="#acorn"/></svg></div>
+  <h2 class="sec">一、臺灣制度在期待落差三面向的定位</h2>
+  <div class="tw"><table>
+    <thead><tr><th>面向</th><th>臺灣制度現況</th><th>落差診斷</th></tr></thead>
+    <tbody>
+      <tr><td class="k">時間面向<br><span class="small">入學 → 畢業</span></td><td>《學位授予法》規範學位考試；互動準則只要求入學後在期限內登記指導教授；每年獎學金甄選。</td><td>有入口篩選與出口考試，缺少期待對齊的機制。</td></tr>
+      <tr><td class="k">內容面向<br><span class="small">量化 ↔ 質性</span></td><td>法律只要求學位論文，但口試門檻、獎學金續領與成效管考、競爭型計畫，多以發表與產出為指標。</td><td>量化期待由制度塑造，不只是學生的迷思。</td></tr>
+      <tr><td class="k">責任面向<br><span class="small">主動 ↔ 被動</span></td><td>互動準則詳細規範更換、協調與申訴；品保函釋要求定期會面；日常指導內容與頻率均未規定。</td><td>重事後救濟與課責，指導範圍與雙向回饋空白。</td></tr>
+      <tr><td class="k">心理福祉</td><td>博士生的心理支持主要依賴兩套一般性制度：一是大專校院的學生輔導體系，二是衛福部的青壯世代心理健康支持方案（每人 3 次免費諮商）。行政院青年諮詢委員會建議研擬「提升博士級研究人員心理健康支持方案」，國科會表示將評估要求學校為受獎學生建立關懷機制。</td><td>支持多為一般性措施，未針對博士生，也未與指導關係連結。</td></tr>
+    </tbody></table></div>
+  <div class="note"><span class="lab">整體而言</span>臺灣的博士生政策處理的是「<b>要不要來讀</b>」的入口誘因，以及「<b>論文出事怎麼辦</b>」的出口課責；Cardilini 等人指出的關鍵環節——<b>入學之後，師生是否對同一件事有共識</b>——在現行制度中大多仍是空白；博士生的心理支持也停留在一般性的輔導與諮商資源，尚未成為博士培育制度的一部分。</div>
+  <div class="supp"><span class="lab">簡報補充｜心理支持現況</span><ul>
+    <li>衛福部「15–45 歲青壯世代心理健康支持方案」自 113 年 8 月 1 日上路，提供 15 至 45 歲民眾每人 3 次免費心理諮商，115 年持續辦理。</li>
+    <li>青諮會「研擬提升博士級研究人員心理健康支持方案」：主辦機關為教育部、國科會協辦；結果為部分參採，並已解除列管。</li>
+  </ul></div>
+  <div class="next">下一頁 ▸ <b>評析二、制度診斷</b></div><div class="pno"></div>
+</section>
+
+<!-- 12 -->
+<section class="page" id="p-diag" data-grp="框架評析" data-short="二、制度診斷">
+  <div class="tab pine">以 Cardilini 等人的期待落差框架評析</div><div class="corner"></div>
+  <h2 class="sec">二、理論對話與制度診斷</h2>
+  <ol class="num">
+    <li><b>有登記不等於有對齊：</b>各校準則只要求繳交指導教授同意書，並未要求雙方說明對批判思考、發表篇數、指導頻率的期待。依作者建議，可在選定指導教授時加入「期待盤點」，讓學生在入學初期就知道教授重視什麼。</li>
+    <li><b>量化落差不只是學生的迷思，也可能是制度塑造：</b>作者認為學生「過度」重視論文篇數，但在臺灣，獎學金續領、口試門檻與政策成效管考都偏向量化指標，學生追求篇數是理性回應。因此落差不只存在於師生之間，也存在於「教授的能力養成觀」與「政策的績效觀」之間；師生共同訂定目標時，也需要系所先釐清畢業標準中質性與量化的權重。</li>
+    <li><b>見面頻率不等於指導品質：</b>品保措施與部分準則只規定「定期會面」或「經常性互動」，但本文顯示教授自評的主動指導明顯多於學生的感受，且沒有教授認為自己指導品質不佳。若不像建議那樣定期檢視溝通本身是否有效（例如學期末匿名回饋），教授容易陷入「我以為我教了」的指導幻覺。</li>
+    <li><b>隱性權力：</b>換人、研究成果與獎學金資格常繫於同一位教授，學生在「開口」的成本考量下更可能選擇沉默。降低換人門檻、設立副指導教授或指導委員會，讓學生多一條表達管道，降低權力不對等。</li>
+    <li><b>只補經濟，不補心理：</b>獎學金減輕經濟壓力，續領條件卻可能加重自我期待與研究進度的壓力。國外研究顯示，心理壓力隨修業累積，指導教授的支持能加以緩解；臺灣卻仍依賴一般性的輔導資源，應將期待對齊與心理韌性的培養納入博士培育制度。</li>
+  </ol>
+  <div class="next">下一頁 ▸ <b>個人省思</b></div><div class="pno"></div>
+</section>
+
+<!-- 13 -->
+<section class="page" id="p-ref" data-grp="省思與討論" data-short="個人省思">
+  <div class="tab honey">省思與討論</div><div class="corner"></div>
+  <h2 class="sec">個人省思</h2>
+  <div class="journal"><p>閱讀完這篇文章，最深刻的反思是「<b>有指導不等於被指導</b>」。指導教授普遍認為自己經常主動指導，博士生的感受卻明顯較少，而且沒有教授認為自己的指導品質不佳。這說明指導關係的問題往往不是誰不努力，而是<b>雙方從未對「指導」的定義對齊</b>。回想研究生初期，我也曾以為要準備得夠完整、寫得夠多，才能去找老師討論；但這段等待的沉默，反而讓老師以為一切順利。其實固定而頻繁的小討論，往往比久久一次的大報告更能讓進度穩定推進。另外，作者的建議多針對指導教授個人，較少觸及制度結構，當獎學金、成果歸屬與換人權都繫於同一位教授時，<b>「主動溝通」就不只是態度問題，而是結構問題</b>。因此，檢視博士培育制度時，除了問獎學金給多少、畢業門檻訂幾篇，更應追問：<b>師生是否曾經坐下來，把彼此的期待說清楚？說不出口的學生，又有什麼管道被聽見？</b></p></div>
+  <svg class="peek" viewBox="0 0 160 110" aria-hidden="true"><use href="#dormouse"/></svg>
+  <div class="next">下一頁 ▸ <b>問題討論</b></div><div class="pno"></div>
+</section>
+
+<!-- 14 -->
+<section class="page" id="p-qa" data-grp="省思與討論" data-short="問題討論">
+  <div class="tab honey">省思與討論</div><div class="corner"></div>
+  <h2 class="sec">問題討論</h2>
+  <div class="q"><div class="qn">Q1</div><div><span class="tag">內容面向</span><br>Cardilini 等人發現，學生比教授更看重論文篇數，教授則更重視能力的養成。但在臺灣，不少獎學金和畢業門檻本來就要求發表期刊論文。學生拚篇數，是自己想錯了，還是制度讓他們不得不這樣做？博士畢業應該具備哪些成果與能力，才能兼顧政策績效與能力養成？</div></div>
+  <div class="q"><div class="qn">Q2</div><div><span class="tag">責任面向</span><br>研究發現，很多指導要等學生開口才會發生。但在臺灣，獎學金、研究成果歸屬與更換指導教授，往往都由同一位教授決定。在這種情況下，學生真的敢開口嗎？學校可以設計哪些機制，讓學生比較敢表達需求？</div></div>
+  <div class="q"><div class="qn">Q3</div><div><span class="tag">心理福祉</span><br>博士生最大的壓力來自自我期待與研究進度，但臺灣的心理支持多為一般性的校園輔導。博士生的心理福祉應該由誰負責：指導教授、系所、學校，還是學生自己培養心理韌性？</div></div>
+  <div class="next">下一頁 ▸ <b>參考文獻</b></div><div class="pno"></div>
+</section>
+
+<!-- 15 -->
+<section class="page refs" id="p-bib" data-grp="參考文獻" data-short="參考文獻">
+  <div class="tab pine">參考文獻</div><div class="corner"></div>
+  <h2 class="sec">參考文獻</h2>
+  <h3>導讀文章</h3>
+  <p>Cardilini, A. P. A., Risely, A., &amp; Richardson, M. F. (2022). Supervising the PhD: Identifying common mismatches in expectations between candidate and supervisor to improve research training outcomes. <i>Higher Education Research &amp; Development, 41</i>(3), 613–627. https://doi.org/10.1080/07294360.2021.1874887</p>
+  <h3>英文文獻</h3>
+  <p>Bergvall, S., Fernström, C., Ranehill, E., &amp; Sandberg, A. (2024). <i>The impact of PhD studies on mental health: A longitudinal population study</i> (Working Paper No. 2024:5). Department of Economics, Lund University.</p>
+  <p>Levecque, K., Anseel, F., De Beuckelaer, A., Van der Heyden, J., &amp; Gisle, L. (2017). Work organization and mental health problems in PhD students. <i>Research Policy, 46</i>(4), 868–879. https://doi.org/10.1016/j.respol.2017.02.008</p>
+  <p>Slimi, O., Muscella, A., Marsigliante, S., &amp; Bahloul, M. (2024). Correlation between impostor syndrome among doctoral students and supervisor empathy in Tunisia. <i>Frontiers in Psychology, 15</i>, Article 1382969. https://doi.org/10.3389/fpsyg.2024.1382969</p>
+  <p>Woolston, C. (2019). PhDs: The tortuous truth. <i>Nature, 575</i>(7782), 403–406. https://doi.org/10.1038/d41586-019-03459-7</p>
+  <h3>中文文獻與政策文件</h3>
+  <p>林孟慧（2024）。<i>研擬「提升博士級研究人員心理健康支持方案」</i>。行政院青年諮詢委員會。https://advisory.yda.gov.tw/proposals-detail/130</p>
+  <p>夏一新（2026）。博士變少、人才流失：台灣高教的結構性困境。<i>天下雜誌</i>。https://opinion.cw.com.tw/blog/profile/52/article/17285</p>
+  <p>國立臺灣師範大學（2023）。<i>國立臺灣師範大學論文指導教授與研究生互動準則</i>（112 年 11 月 1 日教務會議通過）。https://www.aa.ntnu.edu.tw/zh_tw/Academic/academic/NTNU-Thesis-Advisor-and-Graduate-Student-Interaction-Guidelines-25231294</p>
+  <p>許敏溶（2026）。全國 2.9 萬人念博班「創 10 年新高」　教育部：外籍生占超過 2 成。<i>ETtoday 新聞雲</i>。https://www.ettoday.net/news/20261025/3260229.htm</p>
+  <p>陳沛璇、張惠翔（2025）。補助與競爭夾縫下的臺灣博士生。<i>臺灣教育評論月刊，14</i>（12），81–88。</p>
+  <p>盧延根（2020）。<i>博士生休學率逐年增高相關問題之研析</i>。立法院法制局。https://www.ly.gov.tw/EngPages/Detail.aspx?nodeid=6590&amp;pid=196647</p>
+  <p>監察院（2026）。<i>監察院調查報告結案情形一覽表</i>（113 教調 15，115 年 2 月 12 日教育及文化委員會決議）。https://www.cy.gov.tw/CyBsBoxContent.aspx?n=133&amp;s=38818</p>
+  <p>學位授予法（2018 年 11 月 28 日修正公布）。全國法規資料庫。https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=H0030010</p>
+  <p>國家科學及技術委員會（2023）。<i>國家科學及技術委員會博士生研究獎學金試辦方案</i>。https://www.nstc.gov.tw/sci/ch/detail/edb3772a-06e9-4bc6-9b32-00fbb30be231</p>
+  <p>教育部（2017）。<i>專科以上學校學術倫理案件處理原則</i>（106 年 5 月 31 日訂定）。</p>
+  <p>教育部（2020）。<i>強化學位論文品保機制</i>（臺教高通字第 1090112935 號函，109 年 8 月 19 日）。</p>
+  <p>教育部（2024）。<i>教育部博士生獎學金補助計畫作業要點</i>。https://edu.law.moe.gov.tw/LawContent.aspx?id=GL002336</p>
+  <p>教育部統計處（2020）。大專校院學生休、退學概況及就學穩定情形。<i>教育統計簡訊，124</i>。https://stats.moe.gov.tw/files/brief/大專校院學生休、退學概況及就學穩定情形.pdf</p>
+  <div class="pno"></div>
+</section>
+
+</main>
+</div>
+
+<footer>
+  <svg viewBox="0 0 160 110" class="sway" aria-hidden="true"><use href="#dormouse"/></svg>
+  <div>謝謝聆聽・歡迎一起討論</div>
+  <div style="font-size:14px;margin-top:10px;padding:0 16px">本網站為課程產出，著作權為沛萱Mindy 所有｜請勿翻印與複製，引用請註明出處。</div>
+</footer>
+
+<script>
+(function(){
+  var pages=[].slice.call(document.querySelectorAll('.page'));
+  pages.forEach(function(p,i){
+    var n=(i+1<10?'0':'')+(i+1);
+    var pn=p.querySelector('.pno'); if(pn) pn.textContent=n+' / '+pages.length;
+    var tab=p.querySelector('.tab'); if(tab) tab.textContent=p.getAttribute('data-grp')+'｜'+p.getAttribute('data-short');
+  });
+  function cur(){var y=window.scrollY+window.innerHeight*0.3,k=0;pages.forEach(function(p,i){if(p.offsetTop<=y)k=i;});return k;}
+
+  // projection mode
+  var btn=document.getElementById('projBtn');
+  function setProj(on){document.body.classList.toggle('proj',on);btn.setAttribute('aria-pressed',on?'true':'false');btn.textContent=on?'閱讀模式':'投影模式';try{localStorage.setItem('cardilini-proj',on?'1':'0')}catch(e){}}
+  try{if(localStorage.getItem('cardilini-proj')==='1')setProj(true)}catch(e){}
+  btn.addEventListener('click',function(){setProj(!document.body.classList.contains('proj'))});
+  function go(d){var k=Math.max(0,Math.min(pages.length-1,cur()+d));pages[k].scrollIntoView({behavior:'smooth',block:'start'});}
+  document.getElementById('nextPg').addEventListener('click',function(){go(1)});
+  document.getElementById('prevPg').addEventListener('click',function(){go(-1)});
+  document.addEventListener('keydown',function(e){
+    if(!document.body.classList.contains('proj'))return;
+    if(e.target.tagName==='INPUT')return;
+    if(e.key==='PageDown'||e.key==='ArrowRight'){e.preventDefault();go(1)}
+    if(e.key==='PageUp'||e.key==='ArrowLeft'){e.preventDefault();go(-1)}
+  });
+
+})();
+</script>
+<script>
+/* 直接開啟本頁時（不是從入口進來），在最上方顯示回入口連結 */
+if(self===top){const d=document.createElement('div');d.style.cssText='position:relative;z-index:5;background:#fff04d;border-bottom:3px solid #1f3fae;padding:8px 14px;font-size:16px;line-height:1.5';d.innerHTML='<a href="index.html" style="color:#1f3fae;font-weight:700;text-decoration:none">← 回入口</a>';document.body.prepend(d)}
+</script>
+</body>
+</html>

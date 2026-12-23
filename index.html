@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>教育行政專題研究 沛萱報告</title>
+<meta name="claude:search" content="115-1 教育行政專題研究沛萱報告的入口網站。整頁是一張筆記本塗鴉資訊圖，用原子筆藍線條、粉紅與黃色螢光筆畫出四份報告的重點，點任一塊就在同頁開啟報告。A hand-drawn doodle notebook landing page linking four course reports.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Huninn&family=LXGW+WenKai+TC:wght@700&display=swap" rel="stylesheet">
+<style>
+/* 上課塗鴉的筆記本：橫線紙、原子筆藍、粉紅與黃色螢光筆 */
+:root{color-scheme:light;--pen:#1f3fae;--blk:#1b1c26;--pk:#ff9fce;--yl:#fff04d;--hand:"LXGW WenKai TC","BiauKai","DFKai-SB",serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color:var(--blk);font:17px/1.65 "Huninn","jf-openhuninn","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip;background:#fffefa}
+#home{min-height:100%;background:linear-gradient(90deg,transparent 54px,#ff8fc2 54px 56px,transparent 56px),repeating-linear-gradient(#0000 0 35px,#a9c4ee 35px 36px)}
+.w{max-width:1320px;margin:0 auto;padding:18px 34px 26px 78px}
+.ink{fill:none;stroke:var(--pen);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;filter:url(#wob);marker:none}
+.ink path:not([fill]){marker-start:url(#blot);marker-end:url(#blot)}
+svg text{font-family:"Huninn","PingFang TC","Microsoft JhengHei",sans-serif;text-anchor:middle;fill:var(--blk)}
+svg text.n{font-family:var(--hand);font-weight:700;fill:var(--yl);stroke:var(--pen);stroke-width:5;paint-order:stroke;stroke-linejoin:round}
+header{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:10px;align-items:end}
+h1{margin:0;font-family:var(--hand);font-weight:700;line-height:1.12;isolation:isolate}
+h1 small{display:inline-block;font-size:clamp(24px,2.5vw,34px);color:var(--pen);background:linear-gradient(transparent 52%,var(--yl) 52% 92%,transparent 92%);padding:0 8px;transform:rotate(-2deg)}
+.big{display:block;position:relative;width:max-content;max-width:100%;white-space:nowrap;font-size:clamp(50px,7.9vw,108px);letter-spacing:.02em;transform:skewX(-7deg);margin:6px 0 4px}
+.big span{color:#fff;-webkit-text-stroke:9px var(--pen);paint-order:stroke fill;position:relative}
+.big::before{content:attr(data-t);white-space:pre;position:absolute;left:9px;top:9px;color:transparent;-webkit-text-stroke:9px transparent;background:repeating-linear-gradient(-45deg,#ff6fb3 0 4px,#ffe1ef 4px 8px);-webkit-background-clip:text;background-clip:text;filter:none}
+.big::after{content:none}
+.sub2{display:inline-block;font-size:clamp(32px,3.6vw,50px);color:var(--blk);background:linear-gradient(transparent 50%,#ffb3d8 50% 90%,transparent 90%);padding:0 12px;transform:rotate(-1.2deg);margin:6px 0 10px}
+main{position:relative;display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:34px 0;margin-top:20px}
+.c{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.32fr);gap:8px;align-items:center;padding:24px 16px 18px 26px;color:inherit;text-decoration:none;border:3px solid var(--pen);background-color:#fff;transition:transform .2s}
+.c:hover{transform:rotate(0) translateY(-4px) scale(1.01)}
+.c:focus-visible,#back:focus-visible{outline:4px solid #ff6fb3;outline-offset:4px}
+.thesis{grid-column:1/13;transform:rotate(-.8deg);border-radius:14px 60px 18px 50px/50px 16px 60px 14px;background-image:linear-gradient(#cfe0f8 1px,transparent 1px),linear-gradient(90deg,#cfe0f8 1px,transparent 1px);background-size:20px 20px}
+.sel{grid-column:14/25;transform:rotate(.9deg);background-color:#fffbc4;border-radius:70px 22px 80px 26px/26px 70px 22px 80px}
+.naylor{grid-column:1/12;transform:rotate(.7deg);background-color:#ffe6f2;border-radius:24px 80px 26px 60px/70px 24px 80px 22px}
+@media(min-width:1081px){.naylor{grid-template-columns:minmax(0,1.06fr) minmax(0,1.1fr)}}
+.phd{grid-column:13/25;transform:rotate(-.7deg);border-radius:60px 16px 54px 20px/18px 60px 16px 50px;background-image:linear-gradient(#cfe0f8 1px,transparent 1px),linear-gradient(90deg,#cfe0f8 1px,transparent 1px);background-size:20px 20px}
+.thesis::before,.phd::before,.sel::before,.naylor::before{content:"";position:absolute;top:-15px;left:44%;width:112px;height:28px;background:repeating-linear-gradient(90deg,#ff9fced9 0 9px,#ffc6e1d9 9px 18px);transform:rotate(-4deg)}
+.sel::before,.phd::before{background:repeating-linear-gradient(90deg,#ffe93ad9 0 9px,#fff59ad9 9px 18px);transform:rotate(3deg)}
+.c>svg{width:100%;height:auto;display:block}
+.c p{margin:0;text-wrap:pretty}.c h2{font-family:var(--hand);font-weight:700;font-size:clamp(23px,2.05vw,29px);line-height:1.34;margin:8px 0 8px;-webkit-text-stroke:.5px currentColor}
+.c h2 span{display:inline-block}
+mark{white-space:nowrap;color:inherit;background:linear-gradient(transparent 45%,var(--yl) 45% 92%,transparent 92%)}.sel mark{background:linear-gradient(transparent 45%,#ffaed5 45% 92%,transparent 92%)}
+.k{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;color:var(--pen)}
+.dt{display:inline-flex;align-items:center;font-family:var(--hand);line-height:1}
+.dt i{font-style:normal;font-size:27px;width:33px;height:37px;display:grid;place-items:center;color:var(--blk);background:var(--yl);border:2.5px solid var(--pen);border-radius:52% 46% 55% 44%/46% 56% 44% 54%;margin-right:-3px;transform:rotate(-7deg)}
+.dt i:nth-of-type(even){background:var(--pk);transform:rotate(6deg) translateY(3px)}
+.dt u{text-decoration:none;font-size:32px;padding:0 5px 0 8px;color:#e8408f}
+.go{display:inline-block;margin-top:12px;font-family:var(--hand);font-weight:700;font-size:19px;color:#fff;background:var(--pen);padding:3px 20px;border-radius:20px 8px 22px 9px/10px 20px 8px 20px}.c:hover .go{background:#d42c7e}
+.ar{position:absolute;width:74px;z-index:2;pointer-events:none}.ar .ink{stroke:#e8408f;stroke-width:5}.ar path{marker:none!important}
+.r1{left:49.6%;top:20%;width:58px}.r2{left:45%;top:calc(50% - 30px);width:88px}.r3{left:45.6%;top:76%;width:56px}
+footer{text-align:center;text-wrap:balance;font-size:16px;padding:12px 18px 0;margin-top:22px}footer span{background:#fffefa;padding:4px 12px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+#view{position:fixed;inset:0;display:flex;flex-direction:column;background:#fff}
+#view div{flex:none;display:flex;align-items:center;gap:14px;background:var(--yl);border-bottom:3px solid var(--pen);padding:0 14px;height:48px}
+#view a{color:#fff;background:var(--pen);font-family:var(--hand);font-weight:700;text-decoration:none;flex:none;line-height:34px;padding:0 16px;border-radius:18px 8px 18px 9px}
+#view span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+iframe{flex:1;width:100%;border:0;display:block}
+[hidden]{display:none!important}
+@media(max-width:1080px){.c{grid-template-columns:minmax(0,1fr);align-content:space-between}}
+@media(max-width:760px){#home{background-image:linear-gradient(90deg,transparent 12px,#ff8fc2 12px 14px,transparent 14px),repeating-linear-gradient(#0000 0 35px,#a9c4ee 35px 36px)}.w{padding:16px 16px 24px 28px}header{grid-template-columns:minmax(0,1fr)}header svg{max-width:420px}.big{font-size:clamp(58px,19vw,110px)}.big span{-webkit-text-stroke-width:7px}.big::before{left:6px;top:6px}main{display:flex;flex-direction:column;gap:34px}.ar{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="wob" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".025" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="4.5"/></filter>
+<marker id="blot" viewBox="-3 -3 6 6" markerWidth="2" markerHeight="2"><circle r="2.3" fill="#1f3fae" stroke="none"/></marker>
+</defs></svg>
+<div id="home"><div class="w">
+  <header>
+    <h1><small>115-1</small><span class="big" data-t="教育行政&#10;專題研究"><span>教育行政<br>專題研究</span></span><span class="sub2">沛萱報告</span></h1>
+    <svg class="" viewBox="0 0 500 270" role="img" aria-label="上課發呆的學生趴在桌前，腦中飄出長翅膀的書、星星、愛心和紙飛機"><g class="ink"><path fill="#fff" d="M232 128c-22-8-20-40 4-44 0-32 44-46 66-26 22-30 74-26 84 4 30-10 62 14 50 42 22 14 8 48-20 44-14 24-58 24-74 6-22 20-62 14-70-8-16 6-36-2-40-18Z"/><circle cx="212" cy="140" r="8" fill="#fff"/><circle cx="194" cy="146" r="4.5" fill="#fff"/><g transform="translate(335 108)"><path fill="#ffd3e8" d="M0-12c-14-10-28-10-38-5v34c12-5 26-4 38 5 12-9 26-10 38-5v-34c-10-5-24-5-38 5Z"/><path d="M0-12v34M-29-6q12-2 21 4M-29 4q12-2 21 4M29-6q-12-2-21 4M29 4q-12-2-21 4"/><path d="M-40-8c-16-22-34-20-36-14 4 2 6 4 6 8-6 0-9 3-9 6 12 4 24 6 39 4M40-8c16-22 34-20 36-14-4 2-6 4-6 8 6 0 9 3 9 6-12 4-24 6-39 4" fill="#fff"/></g><path transform="translate(310 62) scale(0.8) rotate(-8)" fill="#fff04d" d="M0-13 4-4 14-3 6 4 9 14 0 8-9 14-6 4-14-3-4-4Z"/><path transform="translate(362 60) scale(0.8)" fill="#ff9fce" d="M0 13C-19 0-13-14-5-12-1-11 0-6 0-5 1-8 4-13 9-11 18-7 11 5 0 13Z"/><path transform="translate(385 150) scale(0.55) rotate(-8)" fill="#ffd3e8" d="M0-13 4-4 14-3 6 4 9 14 0 8-9 14-6 4-14-3-4-4Z"/><path d="M440 50 492 26 470 72 458 56Z" fill="#fff"/><path d="M458 56 492 26M458 56l1 16 7-9"/><path d="M432 62q-14 14-6 26" stroke-dasharray="3 9"/><path fill="#fff" d="M120 126c-6-46 66-52 62-4 0 38-58 42-62 4Z"/><path fill="#1f3fae" d="M119 124c-4-46 66-56 64-6-14 0-24-6-30-16-8 12-18 18-34 22Z"/><path d="M124 90q-20-12-22 6 8 10 20 4"/><path d="M136 132q5-4 9 0M158 130q5-4 9 0"/><path d="M147 143q5 4 9-1"/><path d="M131 141l5-4M136 143l5-4M166 140l5-4" stroke="#ff6fb3"/><path d="M146 156q-6 20-2 46"/><path d="M148 170q38 24 44 6-2-16-14-28"/><path d="M146 172q-30 14-28 32"/><path d="M40 204q180-8 380 1"/><path d="M62 206l-5 56M396 206l6 56M42 212q180-7 376 1"/><path fill="#fff04d" d="M196 200l14-26 92 4 6 24Z"/><path d="M222 184l66 3M218 192l72 3"/><path fill="#ff9fce" d="M92 200l-6-28 26-2 2 30Z"/><path d="M94 170l-4-22M104 169l5-24M100 170v-18"/></g></svg>
+  </header>
+  <main><a class="c thesis" href="#thesis"><div class="tx"><p class="k"><b class="dt" aria-label="10月29"><i>1</i><i>0</i><u>/</u><i>2</i><i>9</i></b><span>論文報告</span></p><h2><span>課程變革脈絡下的</span><span>教師專業學習</span><span>與實踐之研究</span></h2><p>課程變革激發<mark>教師能動性</mark>，再促使教師積極參與專業學習。</p><span class="go">翻開來看</span></div><svg class="" viewBox="0 6 380 212" role="img" aria-label="老師幫種子澆水，種子發芽，最後長成開滿愛心的大樹，三階段是習得、參與、貢獻"><g class="ink"><circle cx="38" cy="78" r="16" fill="#fff"/><path d="M38 94q-2 20 1 40"/><path d="M39 104q22-2 34 4"/><path d="M38 106q-16 12-14 24"/><path d="M39 134q-6 12-11 27"/><path d="M39 134q7 12 10 27"/><path d="M33 83q5 5 10 0"/><g fill="#1f3fae" stroke="none"><circle cx="33" cy="76" r="2.2"/><circle cx="44" cy="76" r="2.2"/></g><path fill="#ff9fce" d="M72 98h26l-3 24H75Z"/><path d="M98 104l18-9M72 104q-10 8 3 14"/><path d="M120 100l3 7M126 97l5 8M118 110l2 7" stroke="#1f3fae"/><path d="M12 164q170-7 356 1"/><path fill="#fff04d" d="M122 163q14-18 30 0Z"/><path d="M137 152v-12M137 140q-9-2-10-10 10 0 10 10"/><path d="M212 163q-3-26 1-46"/><path fill="#fff04d" d="M212 134q-22 0-26-18 24-2 26 18ZM213 122q2-22 26-22 0 22-26 22Z"/><path d="M298 163q6-28-2-52M322 163q-6-28 3-52M310 130v-26"/><path fill="#fff" d="M262 98c-16-24 8-44 24-36 6-26 46-28 54-4 24-6 38 24 20 40-6 22-32 20-42 10-18 14-48 12-56-10Z"/><path transform="translate(292 82) scale(0.8)" fill="#ff9fce" d="M0 13C-19 0-13-14-5-12-1-11 0-6 0-5 1-8 4-13 9-11 18-7 11 5 0 13Z"/><path transform="translate(334 72) scale(0.9)" fill="#ff9fce" d="M0 13C-19 0-13-14-5-12-1-11 0-6 0-5 1-8 4-13 9-11 18-7 11 5 0 13Z"/><path transform="translate(316 96) scale(0.65)" fill="#ff9fce" d="M0 13C-19 0-13-14-5-12-1-11 0-6 0-5 1-8 4-13 9-11 18-7 11 5 0 13Z"/><path transform="translate(300 52) scale(0.6) rotate(-8)" fill="#fff04d" d="M0-13 4-4 14-3 6 4 9 14 0 8-9 14-6 4-14-3-4-4Z"/></g><text x="137" y="196" style="font-size:20px" class="m">習得</text><text x="212" y="196" style="font-size:20px" class="m">參與</text><text x="310" y="196" style="font-size:20px" class="m">貢獻</text></svg></a><a class="c sel" href="#sel"><div class="tx"><p class="k"><b class="dt" aria-label="11月5"><i>1</i><i>1</i><u>/</u><i>5</i></b><span>主題報告</span></p><h2><span>SEL 是新政策，</span><span>還是教育</span><span>一直在做的事？</span></h2><p>不是多做一件事，而是讓原本在做的事<mark>更有意識</mark>。</p><span class="go">翻開來看</span></div><svg class="" viewBox="0 6 380 212" role="img" aria-label="兩個人牽著手，左邊拿計畫板代表臺灣計畫式，右邊拿掃把代表日本內嵌式，中間一顆大愛心"><g class="ink"><circle cx="128" cy="74" r="16" fill="#fff"/><path d="M128 90q-2 20 1 40"/><path d="M129 100q30 22 58 14"/><path d="M128 102q-18 4-30 14"/><path d="M129 130q-6 12-11 27"/><path d="M129 130q7 12 10 27"/><path d="M123 79q5 5 10 0"/><g fill="#1f3fae" stroke="none"><circle cx="123" cy="72" r="2.2"/><circle cx="134" cy="72" r="2.2"/></g><path fill="#fff04d" d="M62 96l34-4 5 44-35 4Z"/><path d="M70 106l3 3 5-7M84 104l9-1M72 120l3 3 5-7M86 118l9-1"/><circle cx="248" cy="74" r="16" fill="#fff"/><path d="M248 90q-2 20 1 40"/><path d="M249 100q-28 22-62 14"/><path d="M248 102q18 4 30 16"/><path d="M249 130q-6 12-11 27"/><path d="M249 130q7 12 10 27"/><path d="M243 79q5 5 10 0"/><g fill="#1f3fae" stroke="none"><circle cx="243" cy="72" r="2.2"/><circle cx="254" cy="72" r="2.2"/></g><path d="M286 60q-6 44-13 74"/><path fill="#ff9fce" d="M260 132l24 5 3 22-34-7Z"/><path d="M263 142l-2 10M272 144l-1 10"/><path transform="translate(188 48) scale(1.9)" fill="#ff9fce" d="M0 13C-19 0-13-14-5-12-1-11 0-6 0-5 1-8 4-13 9-11 18-7 11 5 0 13Z"/><path transform="translate(162 26) scale(0.6) rotate(-8)" fill="#fff04d" d="M0-13 4-4 14-3 6 4 9 14 0 8-9 14-6 4-14-3-4-4Z"/><path transform="translate(216 24) scale(0.5) rotate(-8)" fill="#fff" d="M0-13 4-4 14-3 6 4 9 14 0 8-9 14-6 4-14-3-4-4Z"/><path d="M12 162q170-7 356 1"/></g><text x="96" y="196" style="font-size:20px" class="m">臺灣：計畫式</text><text x="280" y="196" style="font-size:20px" class="m">日本：內嵌式</text></svg></a><a class="c naylor" href="#naylor"><div class="tx"><p class="k"><b class="dt" aria-label="12月10"><i>1</i><i>2</i><u>/</u><i>1</i><i>0</i></b><span>文章導讀</span></p><h2><span>學生是顧客，</span><span>還是積極行動者？</span></h2><p>從被動提供回饋，一步步走到<mark>主導未來</mark>。</p><span class="go">翻開來看</span></div><svg class="" viewBox="0 6 376 212" role="img" aria-label="學生踩著樓梯往上爬，四階是評估者、參與者、夥伴、變革推動者，最上面插著星星旗子"><g class="ink"><path fill="#fff" d="M8 142h90V170H8Z"/><path fill="#fff7a8" d="M98 114h90V170H98Z"/><path fill="#ffd3e8" d="M188 86h90V170H188Z"/><path fill="#ffb3d8" d="M278 58h90V170H278Z"/><circle cx="66" cy="58" r="16" fill="#fff"/><path d="M66 74q-2 20 1 40"/><path d="M67 82q18-4 26-18"/><path d="M66 84q-14 8-22 2"/><path d="M67 114q-8 12-14 27"/><path d="M67 114q16-2 24 0 8 0 12-2"/><path d="M61 63q5 5 10 0"/><g fill="#1f3fae" stroke="none"><circle cx="61" cy="56" r="2.2"/><circle cx="72" cy="56" r="2.2"/></g><path d="M338 57V10"/><path fill="#fff04d" d="M338 10q18 8 32 0-6 12 0 24-16 6-32 0Z"/><path transform="translate(306 30) scale(0.75) rotate(-8)" fill="#fff04d" d="M0-13 4-4 14-3 6 4 9 14 0 8-9 14-6 4-14-3-4-4Z"/><path d="M150 74q12-14 30-14M176 53l6 7-8 6"/><path d="M240 46q12-14 30-14M266 25l6 7-8 6"/></g><text x="53" y="196" style="font-size:20px" class="m">評估者</text><text x="143" y="196" style="font-size:20px" class="m">參與者</text><text x="233" y="196" style="font-size:20px" class="m">夥伴</text><text x="323" y="196" style="font-size:18px" class="m">變革推動者</text></svg></a><a class="c phd" href="#phd"><div class="tx"><p class="k"><b class="dt" aria-label="12月17"><i>1</i><i>2</i><u>/</u><i>1</i><i>7</i></b><span>文章導讀</span></p><h2><span>博士生該會什麼，</span><span>指導教授</span><span>該教什麼？</span></h2><p>教授說有主動指導的比例，<mark>比博士生感受到的多</mark>。</p><span class="go">翻開來看</span></div><svg class="" viewBox="0 0 380 212" role="img" aria-label="博士生和指導教授面對面，各自的泡泡裡寫著不同的主動指導比例，百分之六十四和百分之八十二"><g class="ink"><path fill="#fff" d="M62 14q58-10 112 2 14 30-2 58-40 8-74 4l-14 18-6-20q-20-2-22-8-10-30 6-54Z"/><path fill="#fff" d="M206 14q60-10 114 2 14 30 0 56-10 4-16 4l-8 20-12-18q-44 4-76-4-14-32-2-60Z"/><circle cx="66" cy="112" r="16" fill="#fff"/><path d="M66 128q-2 20 1 40"/><path d="M67 134q12 8 18 0"/><path d="M66 136q-14 4-18 18"/><path d="M67 166l-8 6M67 166l9 6"/><path d="M60 119q3-4 6 0t6 0"/><g fill="#1f3fae" stroke="none"><circle cx="61" cy="110" r="2.2"/><circle cx="72" cy="110" r="2.2"/></g><circle cx="316" cy="112" r="16" fill="#fff"/><path d="M316 128q-2 20 1 40"/><path d="M317 134q-14 8-20-4"/><path d="M317 136q14 4 16 16"/><path d="M317 166l-8 6M317 166l9 6"/><path d="M311 117q5 5 10 0"/><g fill="#1f3fae" stroke="none"><circle cx="311" cy="110" r="2.2"/><circle cx="322" cy="110" r="2.2"/></g><path d="M302 110h12M320 110h11"/><circle cx="309" cy="110" r="6.5"/><circle cx="324" cy="110" r="6.5"/><path d="M14 172q176-6 352 1"/><path fill="#fff04d" d="M176 112q2-16 16-14 16 2 12 18-2 8-10 12-3 3-3 9l-8-1q0-8 4-13 8-6 5-12-6-3-8 3Z"/><circle cx="187" cy="150" r="5" fill="#fff04d"/></g><text x="118" y="56" style="font-size:40px" class="n">64%</text><text x="263" y="56" style="font-size:40px" class="n">82%</text><text x="66" y="198" style="font-size:20px" class="m">博士生</text><text x="306" y="198" style="font-size:20px" class="m">指導教授</text></svg></a><svg class="ar r1" viewBox="0 0 90 60" aria-hidden="true"><g class="ink"><path d="M6 34q34-26 68-6M60 14l16 15-19 10"/></g></svg><svg class="ar r2" viewBox="0 0 90 60" aria-hidden="true"><g class="ink"><path d="M84 6Q80 34 46 30T10 50M10 32l-2 20 20-2"/></g></svg><svg class="ar r3" viewBox="0 0 90 60" aria-hidden="true"><g class="ink"><path d="M6 30q34 26 68 4M58 48l18-15-19-11"/></g></svg></main>
+  <footer><span>本網站為課程產出，著作權為沛萱Mindy 所有｜請勿翻印與複製，引用請註明出處。</span></footer>
+</div></div>
+<div id="view" hidden><div><a href="#home-top" id="back">← 回入口</a><span id="nm"></span></div></div>
+<script>
+{
+  const R={thesis:['thesis.html','課程變革脈絡下的教師專業學習與實踐之研究'],sel:['sel.html','SEL 是新政策，還是教育一直在做的事？'],naylor:['naylor.html','學生是顧客，還是積極行動者？'],phd:['cardilini.html','博士生該會什麼，指導教授該教什麼？']};
+  const home=document.getElementById('home'),view=document.getElementById('view'),nm=document.getElementById('nm');
+  let y=0;
+  const show=()=>{
+    const r=R[location.hash.slice(1)];
+    view.querySelector('iframe')?.remove();
+    if(r){if(!home.hidden)y=scrollY;const f=document.createElement('iframe');f.title=r[1];f.src=r[0];f.onload=()=>f.focus();nm.textContent=r[1];view.append(f)}
+    home.hidden=!!r;view.hidden=!r;if(!r)scrollTo(0,y);
+  };
+  addEventListener('hashchange',show);show();
+}
+</script>
+</body>
+</html>
